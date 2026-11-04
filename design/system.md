@@ -19,8 +19,20 @@ border-driven, not color-driven.
 
 ## Color
 
-Authored values are HSL triplets in CSS custom properties; hex is the same color for
-reference. Both themes exist, chosen by `prefers-color-scheme` only (no class toggle).
+Three themes ship: **light** (default), **dark** (zinc) and **tokyo-night**. Light and dark
+values are authored as HSL triplets; Tokyo Night uses the hex values of the palette. A theme
+without any attribute follows the operating system; an explicit choice always wins,
+including against `prefers-color-scheme`.
+
+Selection mechanism (`src/app/globals.css`, `src/lib/theme.ts`, `ThemeToggle.tsx`):
+
+- No `data-theme` on `<html>` → the light tokens apply, and the zinc dark block applies
+  inside `@media (prefers-color-scheme: dark) { :root:not([data-theme]) }`.
+- `data-theme="light"` → light tokens (only sets `color-scheme`).
+- `data-theme="dark"` → zinc dark tokens.
+- `data-theme="tokyo-night"` → Tokyo Night tokens.
+- The choice lives in `localStorage` under `theme` and an inline script in the document head
+  sets the attribute before first paint, so there is no flash of the wrong theme.
 
 ### Light (`:root`)
 
@@ -60,6 +72,38 @@ reference. Both themes exist, chosen by `prefers-color-scheme` only (no class to
 | `--destructive` | `hsl(0 62.8% 30.6%)` | `#7f1d1d` |
 | `--border` / `--input` | `hsl(240 3.7% 15.9%)` | `#27272a` |
 | `--ring` | `hsl(240 4.9% 83.9%)` | `#d4d4d8` |
+
+### Tokyo Night (`data-theme="tokyo-night"`, Night variant)
+
+| Token | Value | Usage |
+| --- | --- | --- |
+| `--background` | `#1a1b26` | Page background |
+| `--foreground` | `#c0caf5` | Body text |
+| `--card` / `--popover` | `#1f2335` | Lifted surfaces |
+| `--primary` | `#7aa2f7` | Primary action (the palette blue) |
+| `--primary-foreground` | `#16161e` | Text on primary |
+| `--secondary` / `--accent` | `#292e42` | Secondary surfaces and hover |
+| `--muted` | `#24283b` | Muted surfaces |
+| `--muted-foreground` | `#a9b1d6` | Secondary text |
+| `--destructive` | `#f7768e` | Destructive action |
+| `--destructive-foreground` | `#16161e` | Text on destructive |
+| `--border` / `--input` | `#3b4261` | Borders and dividers |
+| `--ring` | `#7aa2f7` | Focus ring |
+
+Measured contrast against `--background`: foreground 10.6:1, muted 8.1:1, primary blue 6.8:1,
+destructive 6.5:1. The palette's `comment` (`#565f89`) was **not** used for muted text: it
+scores 2.8:1, below WCAG AA.
+
+### Inverted surface (all themes)
+
+The closing call-to-action band uses its own pair so it stays legible in every theme:
+`--inverse` / `--inverse-foreground`.
+
+| Theme | `--inverse` | `--inverse-foreground` |
+| --- | --- | --- |
+| light | `#09090b` (`hsl(240 10% 3.9%)`) | `#fafafa` |
+| dark | `#fafafa` (`hsl(0 0% 98%)`) | `#09090b` |
+| tokyo-night | `#16161e` | `#c0caf5` |
 
 ## Typography
 
@@ -121,8 +165,8 @@ Hero headline treatment in `src/app/page.tsx`: two lines, second line in `text-p
    `--font-mono: var(--font-geist-mono)`, but `layout.tsx` loads **Inter** under the
    variable `--font-sans` and never defines the Geist variables. The `font-sans`
    utility therefore resolves to an undefined variable instead of Inter.
-2. Dark theme has no manual switch: only `prefers-color-scheme`, so the user cannot
-   choose.
+2. ~~Dark theme has no manual switch~~ — resolved: `ThemeToggle` offers Sistema, Claro,
+   Oscuro and Tokyo Night, persisted in `localStorage`.
 3. There is no brand color anywhere in the token set; every emphasis is typographic or
    a border. Any redesign that introduces color is a deliberate departure from the
    current system, not a token tweak.
