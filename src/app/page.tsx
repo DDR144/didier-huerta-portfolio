@@ -262,39 +262,39 @@ export default function Home() {
         </section>
       </div>
 
-      <section className="bg-foreground py-16 text-background" aria-labelledby="cta-title">
+      <section className="border-t border-border bg-inverse py-16 text-inverse-foreground" aria-labelledby="cta-title">
         <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-6 md:px-8 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <h2 id="cta-title" className="text-3xl font-extrabold leading-[1.08] tracking-[-0.035em] sm:text-4xl">
               ¿Buscas un full stack que también cuide el detalle?
             </h2>
-            <p className="mt-3.5 max-w-[46ch] text-base leading-relaxed text-background/70">
+            <p className="mt-3.5 max-w-[46ch] text-base leading-relaxed text-inverse-foreground/75">
               Disponibilidad inmediata para presencial, híbrido o remoto desde Lima, Perú. Cuéntame el puesto o el
               proyecto y te respondo con cómo lo abordaría.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-background px-6 text-[15px] font-medium text-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-inverse-foreground px-6 text-[15px] font-medium text-inverse transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inverse-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-inverse"
               >
                 Escríbeme <span aria-hidden="true">→</span>
               </Link>
               <Link
                 href="/projects"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-background/25 px-6 text-[15px] font-medium transition-colors hover:bg-background/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-inverse-foreground/30 px-6 text-[15px] font-medium transition-colors hover:bg-inverse-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inverse-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-inverse"
               >
                 Ver proyectos
               </Link>
             </div>
           </div>
-          <div className="flex flex-col border-t border-background/20">
+          <div className="flex flex-col border-t border-inverse-foreground/25">
             {profile.links.map((link) => (
               <a
                 key={`cta-${link.label}`}
                 href={link.href}
-                className="flex items-center gap-3 border-b border-background/20 py-3.5 text-[15px] font-medium transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
+                className="flex items-center gap-3 border-b border-inverse-foreground/25 py-3.5 text-[15px] font-medium transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inverse-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-inverse"
               >
-                <span className="w-[84px] flex-none font-mono text-[10px] uppercase tracking-[0.09em] text-background/60">
+                <span className="w-[84px] flex-none font-mono text-[10px] uppercase tracking-[0.09em] text-inverse-foreground/60">
                   {link.label}
                 </span>
                 <span className="mr-auto">{link.value}</span>

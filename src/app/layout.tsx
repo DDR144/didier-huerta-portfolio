@@ -19,7 +19,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="scroll-smooth">
+    <html lang="es" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        {/* Aplica el tema guardado antes del primer pintado para evitar el destello. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'||t==='tokyo-night'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})();",
+          }}
+        />
+      </head>
       <body
         className={cn(
           'min-h-screen bg-background font-sans antialiased flex flex-col',

@@ -7,6 +7,7 @@ import { Menu, Terminal } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { ThemeToggle } from '@/components/layout/ThemeToggle';
 
 const navItems = [
   { name: 'Inicio', href: '/' },
@@ -48,6 +49,7 @@ export function Navbar() {
               {item.name}
             </Link>
           ))}
+          <ThemeToggle />
           <Button asChild size="sm" variant="outline">
             <Link href="https://github.com/DDR144" target="_blank">
               GitHub
@@ -90,6 +92,7 @@ export function Navbar() {
                       {item.name}
                     </Link>
                   ))}
+                  <ThemeToggle className="mt-2" />
                   <Button asChild size="sm" className="w-full mt-2">
                     <Link
                       href="https://github.com/DDR144"
