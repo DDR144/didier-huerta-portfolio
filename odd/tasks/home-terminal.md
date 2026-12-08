@@ -35,3 +35,10 @@ Riesgo declarado: la navbar, `globals.css` y la tipografía mono son compartidas
 - L7 (usuario, con captura): «me gusta mas este diseño del formulario de contacto». Interpretación: la sección `#contacto` pasa a seguir esa referencia (S7); `ContactForm` deja el estilo shadcn antiguo (`Card`, `max-w-md`, `text-destructive` en el error, que incumplía S6) y conserva react-hook-form + zod + `sendContactEmail` (S5), el mensaje de éxito de `03-estados.html` y datos reales de `profile` (S3: nada de `hola@alex.dev` ni Madrid). Los acentos violeta/lima de la captura no entran: exigirían tokens nuevos (decisión de sistema pendiente).
 - L8 (usuario, con captura): «en la seccion de mi stack la primera card que es un grafico, no me gusta, prefiero este diseLo que es una circunferencia». Interpretación: fuera el radar SVG de cuadrantes; entra un diagrama circular (S8). Los nombres del diagrama van cortos y salen de `stackOrbit` en `src/data/profile.ts`. La captura trae un stack ajeno (Supabase, Vite, Figma, Deno), que no se copia por S3.
 - L9 (usuario): «quita lo de uso diario, quita el numero de version(ejemplo: react 19 -> solo react)». Interpretación (S9): sin leyenda en el diagrama y sin notas por tecnología (`stack` pasa de `{name, note}` a `string[]`); nombres sin versión. Leyenda y notas se retiran de la vista, no se ocultan con CSS. El subtítulo pierde «y dónde lo uso» porque las notas ya no existen.
+
+## Commits
+
+El rediseño terminó en la rama `feat/rediseno-terminal`, repartido en unidades: artboards (`74727d1`),
+specs (`f28a167`), temas (`fff2a26`), home con contacto y retiro de `/contact` (`42a1d8b`), página de
+método (`8a52461`) y casos con evidencia (`773caa4`). T1, T2, T3 y T5 quedan en `42a1d8b`; T4 se
+verificó antes de commitear (`tsc`, `eslint`, `next build`, contraste en los tres temas).

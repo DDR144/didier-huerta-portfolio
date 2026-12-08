@@ -29,3 +29,18 @@ un detalle de copy.
 - L3 (usuario, decisiones): «Enfoque en todo el sitio, casos completos» · «Sí, audita los cuatro proyectos».
 - L4 (evidencia, auditoría preliminar): `eterna-flor` 78 commits (76 convencionales), 5 documentos de tarea, 13 documentos, 9 archivos de test, 1 workflow de CI; `task-management-app` 39/38, 3 documentos, 1 test, 1 CI; `devblog` 43/36, 0 documentos de tarea, 0 tests, 0 CI, sin README; `joyas-dido` 78/70, 6 documentos, 0 tests, 1 CI (fuera del catálogo actual); `extracto` sin historial git. El rastro es desigual: ningún caso puede presentar el mismo proceso.
 - L5 (decisión de diseño): el método se explica una vez y cada caso demuestra un aspecto distinto con su evidencia; cinco páginas repitiendo el mismo ciclo se vuelven monotonía y pierden credibilidad.
+
+## Commits de esta feature
+
+Rama `feat/rediseno-terminal`, desde `main` (`a0e6b88`). El rediseño completo quedó en seis
+unidades revisables; esta feature vive en las cuatro primeras y en la última.
+
+- `74727d1` `docs(design)` — artboards de la dirección terminal y sistema de diseño.
+- `f28a167` `docs(odd)` — specs de ambas features y el pack de evidencia auditado.
+- `fff2a26` `feat(theme)` — JetBrains Mono y los tres temas.
+- `42a1d8b` `feat(home)` — home terminal con el eje de dirigir agentes (T3), formulario de contacto y retiro de `/contact` (T1, T2, T3, T5 de `home-terminal`).
+- `8a52461` `feat(metodo)` — página de método (T2).
+- `773caa4` `feat(projects)` — cinco casos con evidencia auditada (T4).
+
+T4 de esta feature en adelante es verificación: `tsc`, `eslint`, `next build` y medición de contraste
+en los tres temas, ejecutada antes de commitear.
