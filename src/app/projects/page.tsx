@@ -9,7 +9,7 @@ import { projects } from '@/data/projects';
 export const metadata: Metadata = {
   title: 'Proyectos | Didier Huerta',
   description:
-    'Tres proyectos reales con el problema, la solución y lo que quedó funcionando: DevBlog, Joyas Dido y Task Management App.',
+    'Cinco casos reales con el problema, la decisión concreta y la evidencia que sostiene cada afirmación: EternaFlor, Order Management Platform, TaskFlow, DevBlog y este mismo portafolio.',
 };
 
 export default function ProjectsPage() {
@@ -18,34 +18,43 @@ export default function ProjectsPage() {
       <div className="pb-8 pt-14">
         <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-muted-foreground">Proyectos</p>
         <h1 className="mt-2.5 max-w-[24ch] text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-5xl">
-          Tres proyectos, con el detalle dentro
+          Cinco casos, con el detalle dentro
         </h1>
         <p className="mt-3.5 max-w-[62ch] text-[17px] leading-relaxed text-muted-foreground">
-          Abre cualquiera para leer el caso completo: el problema, qué construí, qué quedó funcionando y cómo está
-          armado. Los marcos muestran el espacio reservado: las capturas reales aún no están tomadas.
+          Abre cualquiera para leer el caso completo: el problema, la decisión concreta, qué quedó funcionando y qué
+          evidencia lo sostiene. Donde el rastro es delgado, el caso lo declara en lugar de inventarlo.
         </p>
+        <Link
+          href="/metodo"
+          className="mt-4 inline-flex items-center gap-2 font-mono text-[13px] font-semibold text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          Cómo se dirigió cada caso <span aria-hidden="true">→</span>
+        </Link>
       </div>
 
-      <ul className="grid gap-6 pb-2 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
+      <ul className="grid gap-6 pb-2 md:grid-cols-2">
+        {projects.map((project, index) => (
           <li key={project.slug} className="flex">
             <Link
               href={`/projects/${project.slug}`}
               className="group flex h-full w-full flex-col overflow-hidden rounded-lg border border-border bg-card text-left shadow-sm transition-[border-color,box-shadow] hover:border-muted-foreground hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
-              <div className="relative flex aspect-[16/10] flex-col items-center justify-center gap-2 border-b border-border bg-muted text-muted-foreground">
+              <div className="relative flex aspect-[16/10] flex-col items-center justify-center gap-2 border-b border-border bg-muted">
                 {project.captures?.primarySrc ? (
                   <NextImage
                     src={project.captures.primarySrc}
                     alt={`Captura de ${project.title}`}
                     fill
                     sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 92vw"
+                    priority={index === 0}
                     className="object-cover"
                   />
                 ) : (
                   <>
-                    <ImageIcon className="h-8 w-8 opacity-50" aria-hidden="true" />
-                    <span className="font-mono text-[10px] uppercase tracking-[0.09em]">Captura pendiente</span>
+                    <ImageIcon className="h-8 w-8 opacity-60" aria-hidden="true" />
+                    <span className="font-mono text-[10px] uppercase tracking-[0.09em] text-foreground/70">
+                      Captura pendiente
+                    </span>
                   </>
                 )}
               </div>

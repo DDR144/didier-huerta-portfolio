@@ -17,7 +17,7 @@ export function CaptureFrame({ src, alt, caption, label, ratio = 'hero' }: Captu
     <figure>
       <div
         className={cn(
-          'flex flex-col items-center justify-center gap-2.5 overflow-hidden rounded-lg border border-border bg-muted text-muted-foreground',
+          'flex flex-col items-center justify-center gap-2.5 overflow-hidden rounded-lg border border-border bg-muted',
           ratio === 'hero' ? 'aspect-[16/10]' : 'aspect-[4/3]',
         )}
       >
@@ -32,8 +32,8 @@ export function CaptureFrame({ src, alt, caption, label, ratio = 'hero' }: Captu
           />
         ) : (
           <>
-            <ImageIcon className="h-9 w-9 opacity-45" aria-hidden="true" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.09em]">
+            <ImageIcon className="h-9 w-9 text-foreground/70 opacity-80" aria-hidden="true" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.09em] text-foreground/70">
               Captura pendiente · {ratio === 'hero' ? '16:10' : '4:3'}
             </span>
           </>

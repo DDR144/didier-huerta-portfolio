@@ -118,12 +118,49 @@ export default async function ProjectCasePage({ params }: PageProps) {
             <p className="max-w-[72ch] text-[15px] leading-[1.68]">{project.solution}</p>
           </section>
 
+          {project.process && (
+            <section className="mt-8 border-t border-border pt-7">
+              <h2 className="mb-3 text-[22px] font-bold tracking-[-0.025em]">Cómo se dirigió el trabajo</h2>
+              <p className="max-w-[72ch] text-[15px] leading-[1.68]">{project.process}</p>
+              <Link
+                href="/metodo"
+                className="mt-4 inline-flex items-center gap-2 font-mono text-[13px] font-semibold text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                El método, explicado una sola vez <span aria-hidden="true">→</span>
+              </Link>
+            </section>
+          )}
+
+          {project.evidence && project.evidence.length > 0 && (
+            <section className="mt-8 border-t border-border pt-7">
+              <h2 className="mb-3 text-[22px] font-bold tracking-[-0.025em]">Qué sostiene este caso</h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {project.evidence.map((item) => (
+                  <div key={item.label} className="rounded-lg border border-border px-4 py-3.5">
+                    <h3 className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.09em] text-muted-foreground">
+                      {item.label}
+                    </h3>
+                    <p className="text-sm leading-[1.55]">{item.body}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section className="mt-8 border-t border-border pt-7">
             <h2 className="mb-3 text-[22px] font-bold tracking-[-0.025em]">Qué quedó funcionando</h2>
             <p className="max-w-[72ch] text-[15px] font-medium leading-[1.68]">{project.outcome}</p>
-            <p className="mt-3 font-mono text-[13px] uppercase tracking-[0.04em] text-muted-foreground">
-              Falta la medición: métricas y fechas se añaden cuando estén tomadas.
-            </p>
+            {project.evidenceNote && (
+              <p className="mt-3 font-mono text-[13px] leading-relaxed text-muted-foreground">{project.evidenceNote}</p>
+            )}
+            {!project.process && (
+              <Link
+                href="/metodo"
+                className="mt-4 inline-flex items-center gap-2 font-mono text-[13px] font-semibold text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                El método, explicado una sola vez <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </section>
 
           {project.captures && project.captures.secondary.length > 0 && (
