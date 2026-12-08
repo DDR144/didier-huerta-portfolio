@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="es" data-theme="tokyo-night">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Estados — hover, menú móvil, error de formulario y modal de caso</title>
+<!--
+  Hoja de estados de la dirección terminal: los estados que una captura estática no muestra.
+  Solo tokens de design/system.md. Ninguna URL externa. Contenido real de projects.ts.
+-->
+<style>
+  :root {
+    color-scheme: light;
+    --background: hsl(0 0% 100%); --foreground: hsl(240 10% 3.9%);
+    --card: hsl(0 0% 100%); --card-foreground: hsl(240 10% 3.9%);
+    --popover: hsl(0 0% 100%); --popover-foreground: hsl(240 10% 3.9%);
+    --primary: hsl(240 5.9% 10%); --primary-foreground: hsl(0 0% 98%);
+    --secondary: hsl(240 4.8% 95.9%); --secondary-foreground: hsl(240 5.9% 10%);
+    --muted: hsl(240 4.8% 95.9%); --muted-foreground: hsl(240 3.8% 46.1%);
+    --accent: hsl(240 4.8% 95.9%); --accent-foreground: hsl(240 5.9% 10%);
+    --destructive: hsl(0 84.2% 60.2%); --destructive-foreground: hsl(0 0% 98%);
+    --border: hsl(240 5.9% 90%); --input: hsl(240 5.9% 90%); --ring: hsl(240 10% 3.9%);
+    --inverse: hsl(240 10% 3.9%); --inverse-foreground: hsl(0 0% 98%);
+    --radius: 0.5rem;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --background: hsl(240 10% 3.9%); --foreground: hsl(0 0% 98%);
+      --card: hsl(240 10% 3.9%); --card-foreground: hsl(0 0% 98%);
+      --popover: hsl(240 10% 3.9%); --popover-foreground: hsl(0 0% 98%);
+      --primary: hsl(0 0% 98%); --primary-foreground: hsl(240 5.9% 10%);
+      --secondary: hsl(240 3.7% 15.9%); --secondary-foreground: hsl(0 0% 98%);
+      --muted: hsl(240 3.7% 15.9%); --muted-foreground: hsl(240 5% 64.9%);
+      --accent: hsl(240 3.7% 15.9%); --accent-foreground: hsl(0 0% 98%);
+      --destructive: hsl(0 62.8% 30.6%); --destructive-foreground: hsl(0 0% 98%);
+      --border: hsl(240 3.7% 15.9%); --input: hsl(240 3.7% 15.9%); --ring: hsl(240 4.9% 83.9%);
+      --inverse: hsl(0 0% 98%); --inverse-foreground: hsl(240 10% 3.9%);
+    }
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --background: hsl(240 10% 3.9%); --foreground: hsl(0 0% 98%);
+    --card: hsl(240 10% 3.9%); --card-foreground: hsl(0 0% 98%);
+    --popover: hsl(240 10% 3.9%); --popover-foreground: hsl(0 0% 98%);
+    --primary: hsl(0 0% 98%); --primary-foreground: hsl(240 5.9% 10%);
+    --secondary: hsl(240 3.7% 15.9%); --secondary-foreground: hsl(0 0% 98%);
+    --muted: hsl(240 3.7% 15.9%); --muted-foreground: hsl(240 5% 64.9%);
+    --accent: hsl(240 3.7% 15.9%); --accent-foreground: hsl(0 0% 98%);
+    --destructive: hsl(0 62.8% 30.6%); --destructive-foreground: hsl(0 0% 98%);
+    --border: hsl(240 3.7% 15.9%); --input: hsl(240 3.7% 15.9%); --ring: hsl(240 4.9% 83.9%);
+    --inverse: hsl(0 0% 98%); --inverse-foreground: hsl(240 10% 3.9%);
+  }
+  [data-theme="tokyo-night"] {
+    color-scheme: dark;
+    --background: #1a1b26; --foreground: #c0caf5;
+    --card: #1f2335; --card-foreground: #c0caf5;
+    --popover: #1f2335; --popover-foreground: #c0caf5;
+    --primary: #7aa2f7; --primary-foreground: #16161e;
+    --secondary: #292e42; --secondary-foreground: #c0caf5;
+    --muted: #24283b; --muted-foreground: #a9b1d6;
+    --accent: #292e42; --accent-foreground: #c0caf5;
+    --destructive: #f7768e; --destructive-foreground: #16161e;
+    --border: #3b4261; --input: #3b4261; --ring: #7aa2f7;
+    --inverse: #16161e; --inverse-foreground: #c0caf5;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px;
+    background: var(--background); color: var(--foreground);
+    font-family: var(--font-sans); font-size: 15px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { margin: 0; letter-spacing: -0.03em; line-height: 1.15; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+  .mono { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; }
+  .muted { color: var(--muted-foreground); }
+  .accent { color: var(--primary); }
+  .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--primary); flex: none; }
+
+  .board-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 22px; flex-wrap: wrap; }
+  .board-head h1 { font-size: 24px; font-weight: 800; }
+  .board-head p { margin-top: 6px; font-size: 13.5px; color: var(--muted-foreground); max-width: 70ch; }
+
+  .panels { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+  .panel { border: 1px solid var(--border); border-radius: 12px; background: var(--card); overflow: hidden; display: flex; flex-direction: column; }
+  .panel > header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--muted); }
+  .panel > header .lbl { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--foreground); }
+  .panel > header .where { font-family: var(--font-mono); font-size: 9.5px; color: var(--foreground); opacity: 0.75; }
+  .panel > .body { padding: 16px; flex: 1; }
+  .span4 { grid-column: span 4; } .span5 { grid-column: span 5; } .span6 { grid-column: span 6; }
+  .span7 { grid-column: span 7; } .span8 { grid-column: span 8; } .span12 { grid-column: span 12; }
+
+  /* Botones */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+    border: 1px solid transparent; cursor: pointer; font-family: inherit;
+  }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+  .btn-primary:hover, .btn-primary.is-hover { background: color-mix(in srgb, var(--primary) 86%, var(--background)); }
+  .btn-outline { background: var(--card); color: var(--foreground); border-color: var(--input); }
+  .btn-outline:hover, .btn-outline.is-hover { background: var(--accent); border-color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.is-focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .state-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .state-row + .state-row { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+  .state-tag { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted-foreground); min-width: 62px; }
+
+  /* Nav */
+  .nav-strip { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--background); }
+  .brand { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; }
+  .brand .prompt { font-family: var(--font-mono); color: var(--primary); }
+  .nav-links { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  .nav-links a { color: var(--muted-foreground); padding: 3px 0; border-bottom: 1px solid transparent; }
+  .nav-links a.is-hover { color: var(--foreground); border-bottom-color: var(--primary); }
+  .nav-links a[aria-current="page"] { color: var(--foreground); }
+  .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--muted); font-family: var(--font-mono); font-size: 10px; color: var(--foreground); }
+
+  /* Menú móvil abierto */
+  .phone { width: 390px; max-width: 100%; margin: 0 auto; border: 1px solid var(--border); border-radius: 20px; background: var(--background); overflow: hidden; position: relative; }
+  .phone .top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .phone .top button { width: 34px; height: 34px; display: inline-grid; place-items: center; border-radius: 8px; border: 1px solid var(--input); background: var(--card); color: var(--foreground); cursor: pointer; }
+  .phone .stage { position: relative; height: 330px; background: var(--background); }
+  .phone .dim { position: absolute; inset: 0; background: rgb(0 0 0 / 0.45); }
+  .sheet {
+    position: absolute; top: 0; right: 0; width: 250px; height: 100%;
+    background: var(--card); border-left: 1px solid var(--border);
+    padding: 14px; display: flex; flex-direction: column; gap: 4px;
+    box-shadow: -18px 0 40px rgb(0 0 0 / 0.28);
+  }
+  .sheet .sheet-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .sheet ul { list-style: none; margin: 0; padding: 0; }
+  .sheet li a { display: flex; align-items: center; justify-content: space-between; padding: 11px 8px; border-radius: 8px; font-size: 14px; color: var(--muted-foreground); }
+  .sheet li a.is-hover { background: var(--accent); color: var(--foreground); }
+  .sheet li a[aria-current="page"] { color: var(--foreground); font-weight: 600; }
+  .sheet .sheet-cta { margin-top: auto; }
+
+  /* Formulario con error */
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+  .field label { font-size: 12.5px; font-weight: 600; }
+  .field input, .field textarea {
+    font: inherit; font-size: 14px; color: var(--foreground); background: var(--background);
+    border: 1px solid var(--input); border-radius: 8px; padding: 9px 11px; width: 100%;
+  }
+  .field.invalid input { border-color: var(--destructive); }
+  /* El texto del error usa --foreground: --destructive no alcanza AA como texto en tema oscuro. */
+  .field .err { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--foreground); }
+  .field .err svg { color: var(--destructive); flex: none; }
+  .field .hint { font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); }
+  .consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: var(--muted-foreground); }
+  .consent.invalid { color: var(--foreground); }
+  .consent input { margin-top: 2px; width: 16px; height: 16px; }
+  .consent-err { margin-top: 4px; font-size: 11.5px; color: var(--foreground); }
+
+  /* Tarjetas de proyecto: reposo vs hover */
+  .proj { border: 1px solid var(--border); border-radius: 12px; background: var(--card); overflow: hidden; }
+  .proj.is-hover { border-color: var(--primary); box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent); }
+  .proj .thumb { background: var(--muted); border-bottom: 1px solid var(--border); padding: 10px; }
+  .proj .info { padding: 13px; }
+  .proj h3 { font-size: 14.5px; font-weight: 700; }
+  .proj p { margin-top: 5px; font-size: 12.5px; color: var(--muted-foreground); }
+  .proj .link { display: inline-flex; align-items: center; gap: 5px; margin-top: 9px; font-family: var(--font-mono); font-size: 11px; color: var(--primary); }
+  .proj.is-hover .link { gap: 9px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pair .cap { margin-top: 6px; font-family: var(--font-mono); font-size: 9.5px; color: var(--muted-foreground); text-align: center; }
+
+  /* Modal */
+  .overlay { position: relative; border-radius: 10px; overflow: hidden; background: var(--background); border: 1px solid var(--border); min-height: 300px; }
+  .overlay .scrim { position: absolute; inset: 0; background: rgb(0 0 0 / 0.72); }
+  .modal {
+    position: relative; margin: 18px auto; width: 92%; max-width: 560px;
+    background: var(--popover); color: var(--popover-foreground);
+    border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 26px 60px rgb(0 0 0 / 0.45);
+  }
+  .modal .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 16px 10px; }
+  .modal .modal-head h3 { font-size: 18px; font-weight: 700; }
+  .modal .close { width: 30px; height: 30px; display: inline-grid; place-items: center; border-radius: 8px; border: 1px solid var(--input); background: var(--card); color: var(--muted-foreground); cursor: pointer; flex: none; }
+  .modal .close:hover { color: var(--foreground); border-color: var(--primary); }
+  .modal .modal-body { padding: 0 16px 16px; }
+  .modal .modal-body p { font-size: 12.5px; line-height: 1.6; color: var(--muted-foreground); }
+  .modal .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .modal .shot { background: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 8px; margin-bottom: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--muted); font-family: var(--font-mono); font-size: 9.5px; color: var(--foreground); }
+  .modal .foot { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); background: var(--muted); }
+
+  .theme-switch { position: fixed; right: 18px; bottom: 18px; z-index: 40; display: flex; gap: 2px; padding: 4px; border-radius: 999px; border: 1px solid var(--border); background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(8px); box-shadow: 0 6px 20px rgb(0 0 0 / 0.16); }
+  .theme-switch .cap { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); padding: 5px 6px; }
+  .theme-switch button { font-family: var(--font-mono); font-size: 10px; cursor: pointer; padding: 5px 8px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--muted-foreground); }
+  .theme-switch button[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="board-head">
+  <div>
+    <span class="mono muted">// estados</span>
+    <h1>Estados de la dirección terminal</h1>
+    <p>
+      Lo que una captura estática no muestra: hover, foco visible, menú móvil abierto, error de
+      validación y caso abierto en modal. Todos los estados usan tokens; el botón de tema abajo a
+      la derecha prueba los tres temas del proyecto.
+    </p>
+  </div>
+</div>
+
+<div class="panels">
+
+  <!-- Navegación -->
+  <section class="panel span6" aria-labelledby="s-nav">
+    <header><span class="lbl" id="s-nav">Navegación</span><span class="where">header sticky</span></header>
+    <div class="body">
+      <div class="nav-strip">
+        <a class="brand" href="#"><span class="prompt" aria-hidden="true">&gt;_</span> didier.dev</a>
+        <ul class="nav-links">
+          <li><a href="#" aria-current="page">Inicio</a></li>
+          <li><a href="#" class="is-hover">Proyectos</a></li>
+          <li><a href="#">Stack</a></li>
+        </ul>
+        <span class="status-pill"><span class="dot" aria-hidden="true"></span> Disponible</span>
+      </div>
+      <div class="state-row" style="margin-top:14px;">
+        <span class="state-tag">activo</span>
+        <span style="font-size:12.5px; color:var(--muted-foreground);">“Inicio”: `--foreground` a plena opacidad, sin subrayado.</span>
+      </div>
+      <div class="state-row">
+        <span class="state-tag">hover</span>
+        <span style="font-size:12.5px; color:var(--muted-foreground);">“Proyectos”: texto a `--foreground` y subrayado de 1 px en `--primary`.</span>
+      </div>
+      <div class="state-row">
+        <span class="state-tag">foco</span>
+        <a href="#" class="btn btn-outline" style="outline:2px solid var(--ring); outline-offset:2px;">Enlace con anillo de foco</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Botones -->
+  <section class="panel span6" aria-labelledby="s-btn">
+    <header><span class="lbl" id="s-btn">Botones y chips</span><span class="where">CTA del hero</span></header>
+    <div class="body">
+      <div class="state-row">
+        <span class="state-tag">reposo</span>
+        <button class="btn btn-primary" type="button">Ver proyectos</button>
+        <button class="btn btn-outline" type="button">Contáctame</button>
+      </div>
+      <div class="state-row">
+        <span class="state-tag">hover</span>
+        <button class="btn btn-primary is-hover" type="button">Ver proyectos</button>
+        <button class="btn btn-outline is-hover" type="button">Contáctame</button>
+      </div>
+      <div class="state-row">
+        <span class="state-tag">foco</span>
+        <button class="btn btn-primary is-focus" type="button">Ver proyectos</button>
+        <span class="chip"><span class="dot" aria-hidden="true"></span>Disponible para contratar</span>
+      </div>
+      <div class="state-row">
+        <span class="state-tag">deshabilitado</span>
+        <button class="btn btn-primary" type="button" disabled>Enviando…</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarjetas -->
+  <section class="panel span5" aria-labelledby="s-card">
+    <header><span class="lbl" id="s-card">Tarjeta de proyecto</span><span class="where">reposo vs hover</span></header>
+    <div class="body">
+      <div class="pair">
+        <div>
+          <article class="proj">
+            <div class="thumb">
+              <svg viewBox="0 0 160 90" width="100%" role="img" aria-label="Maqueta de TaskFlow en reposo">
+                <rect width="160" height="90" fill="var(--muted)" />
+                <g fill="var(--background)" stroke="var(--border)"><rect x="8" y="8" width="44" height="74" rx="4" /><rect x="58" y="8" width="44" height="74" rx="4" /><rect x="108" y="8" width="44" height="74" rx="4" /></g>
+                <g fill="var(--primary)" opacity="0.45"><rect x="13" y="14" width="34" height="12" rx="3" /><rect x="63" y="14" width="34" height="12" rx="3" /><rect x="113" y="14" width="34" height="12" rx="3" /></g>
+                <g fill="var(--border)"><rect x="13" y="32" width="34" height="16" rx="3" /><rect x="63" y="32" width="34" height="16" rx="3" /></g>
+              </svg>
+            </div>
+            <div class="info">
+              <h3>TaskFlow</h3>
+              <p>Kanban con drag &amp; drop y Better Auth.</p>
+              <span class="link">Ver caso <span aria-hidden="true">↗</span></span>
+            </div>
+          </article>
+          <p class="cap">reposo · borde `--border`</p>
+        </div>
+        <div>
+          <article class="proj is-hover">
+            <div class="thumb">
+              <svg viewBox="0 0 160 90" width="100%" role="img" aria-label="Maqueta de TaskFlow en hover">
+                <rect width="160" height="90" fill="var(--muted)" />
+                <g fill="var(--background)" stroke="var(--border)"><rect x="8" y="8" width="44" height="74" rx="4" /><rect x="58" y="8" width="44" height="74" rx="4" /><rect x="108" y="8" width="44" height="74" rx="4" /></g>
+                <g fill="var(--primary)" opacity="0.45"><rect x="13" y="14" width="34" height="12" rx="3" /><rect x="63" y="14" width="34" height="12" rx="3" /><rect x="113" y="14" width="34" height="12" rx="3" /></g>
+                <g fill="var(--border)"><rect x="13" y="32" width="34" height="16" rx="3" /><rect x="63" y="32" width="34" height="16" rx="3" /></g>
+              </svg>
+            </div>
+            <div class="info">
+              <h3>TaskFlow</h3>
+              <p>Kanban con drag &amp; drop y Better Auth.</p>
+              <span class="link">Ver caso <span aria-hidden="true">→</span></span>
+            </div>
+          </article>
+          <p class="cap">hover · borde `--primary` + halo, flecha desplazada</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menú móvil -->
+  <section class="panel span7" aria-labelledby="s-menu">
+    <header><span class="lbl" id="s-menu">Menú móvil abierto</span><span class="where">390 px · sheet a la derecha</span></header>
+    <div class="body">
+      <div class="phone">
+        <div class="top">
+          <a class="brand" href="#"><span class="prompt" aria-hidden="true">&gt;_</span> didier.dev</a>
+          <button type="button" aria-expanded="true" aria-controls="sheet" aria-label="Cerrar menú de navegación">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="stage">
+          <div class="dim" aria-hidden="true"></div>
+          <nav class="sheet" id="sheet" aria-label="Principal">
+            <div class="sheet-head">
+              <span class="mono muted">Menú</span>
+              <button class="close" type="button" aria-label="Cerrar menú" style="width:26px;height:26px;display:inline-grid;place-items:center;border-radius:6px;border:1px solid var(--input);background:var(--card);color:var(--muted-foreground);">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+            <ul>
+              <li><a href="#" aria-current="page">Inicio <span aria-hidden="true">·</span></a></li>
+              <li><a href="#">Sobre mí</a></li>
+              <li><a href="#" class="is-hover">Proyectos <span aria-hidden="true">→</span></a></li>
+              <li><a href="#">Stack</a></li>
+              <li><a href="#">Contacto</a></li>
+            </ul>
+            <div class="sheet-cta">
+              <a class="btn btn-primary" href="#" style="width:100%;">Hablemos</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+      <p class="mono muted" style="margin-top:10px; text-align:center;">cierra con Escape o tocando fuera; el foco vuelve al botón del header</p>
+    </div>
+  </section>
+
+  <!-- Formulario con error -->
+  <section class="panel span6" aria-labelledby="s-form">
+    <header><span class="lbl" id="s-form">Formulario con errores</span><span class="where">envío con datos inválidos</span></header>
+    <div class="body">
+      <form aria-label="Formulario de contacto con errores de validación" novalidate style="max-width:420px;">
+        <div class="field">
+          <label for="err-nombre">Nombre</label>
+          <input id="err-nombre" name="nombre" type="text" value="Didier" />
+        </div>
+        <div class="field invalid">
+          <label for="err-email">Email</label>
+          <input id="err-email" name="email" type="email" value="didier.huerta.dev@" aria-invalid="true" aria-describedby="err-email-msg" />
+          <span class="err" id="err-email-msg" role="alert">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+            Escribe un correo válido, por ejemplo nombre@dominio.com.
+          </span>
+        </div>
+        <div class="field invalid">
+          <label for="err-mensaje">Mensaje</label>
+          <textarea id="err-mensaje" name="mensaje" aria-invalid="true" aria-describedby="err-mensaje-msg" style="min-height:70px; border-color:var(--destructive);"></textarea>
+          <span class="err" id="err-mensaje-msg" role="alert">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+            El mensaje no puede estar vacío.
+          </span>
+        </div>
+        <label class="consent invalid" for="err-consent">
+          <input id="err-consent" name="consentimiento" type="checkbox" aria-invalid="true" aria-describedby="err-consent-msg" />
+          <span>Acepto el tratamiento de mis datos para responder a este mensaje.</span>
+        </label>
+        <p class="consent-err" id="err-consent-msg" role="alert">Debes aceptar el tratamiento de datos para enviar el mensaje.</p>
+        <p class="hint mono muted" style="margin-top:8px;">Los tres errores se anuncian juntos al enfocar el primer campo inválido.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <section class="panel span6" aria-labelledby="s-modal">
+    <header><span class="lbl" id="s-modal">Caso abierto en modal</span><span class="where">overlay a 72 % · Escape para cerrar</span></header>
+    <div class="body">
+      <div class="overlay">
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="modal-head">
+            <div>
+              <span class="mono muted">// caso</span>
+              <h3 id="modal-title">EternaFlor</h3>
+            </div>
+            <button class="close" type="button" aria-label="Cerrar">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="shot">
+              <svg viewBox="0 0 480 200" width="100%" role="img" aria-label="Captura principal del catálogo de EternaFlor">
+                <rect width="480" height="200" rx="6" fill="var(--background)" stroke="var(--border)" />
+                <rect width="480" height="26" rx="6" fill="var(--muted)" />
+                <rect x="36" y="40" width="120" height="10" rx="5" fill="var(--foreground)" opacity="0.45" />
+                <g fill="var(--muted)" stroke="var(--border)">
+                  <rect x="14" y="66" width="140" height="60" rx="6" /><rect x="170" y="66" width="140" height="60" rx="6" /><rect x="326" y="66" width="140" height="60" rx="6" />
+                  <rect x="14" y="134" width="140" height="52" rx="6" /><rect x="170" y="134" width="140" height="52" rx="6" /><rect x="326" y="134" width="140" height="52" rx="6" />
+                </g>
+                <g fill="var(--primary)" opacity="0.5"><circle cx="84" cy="96" r="14" /><circle cx="240" cy="96" r="14" /><circle cx="396" cy="96" r="14" /><circle cx="84" cy="160" r="12" /><circle cx="240" cy="160" r="12" /><circle cx="396" cy="160" r="12" /></g>
+              </svg>
+            </div>
+            <p>
+              Sistema de gestión para un negocio de ramos florales: inventario, costeo por receta,
+              pedidos, reportes y catálogo público. API con NestJS y Prisma sobre PostgreSQL;
+              frontend con Next.js 16 y React 19. En producción, 34 pruebas y Lighthouse 100.
+            </p>
+            <div class="meta">
+              <span class="chip">NestJS</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span>
+              <span class="chip">Next.js</span><span class="chip">2026</span>
+            </div>
+            <p style="font-size:11.5px;">
+              <strong style="color:var(--foreground);">Resultado medido:</strong> 100 de rendimiento y
+              647 ms de LCP en el catálogo, medido con Lighthouse.
+            </p>
+          </div>
+          <div class="foot">
+            <button class="btn btn-primary" type="button">Ver caso completo</button>
+            <button class="btn btn-outline" type="button">Cerrar</button>
+          </div>
+        </div>
+      </div>
+      <p class="mono muted" style="margin-top:10px;">el foco entra al modal y no sale del diálogo mientras esté abierto</p>
+    </div>
+  </section>
+
+  <!-- Sección de contacto: estado enviado -->
+  <section class="panel span12" aria-labelledby="s-sent">
+    <header><span class="lbl" id="s-sent">Envío correcto</span><span class="where">confirmación en el sitio</span></header>
+    <div class="body">
+      <div style="display:flex; align-items:flex-start; gap:10px; padding:12px 14px; border:1px solid var(--border); border-radius:10px; background:var(--muted); max-width:560px;">
+        <span class="dot" aria-hidden="true" style="margin-top:6px;"></span>
+        <div>
+          <p style="font-size:13.5px; font-weight:600;" role="status">Mensaje enviado</p>
+          <p style="font-size:12.5px; color:var(--muted-foreground); margin-top:3px;">
+            Gracias. Respondo a didier.huerta.dev@gmail.com en menos de 24 horas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="theme-switch" role="group" aria-label="Probar tema">
+  <span class="cap">Tema</span>
+  <button type="button" data-set-theme="system" aria-pressed="false">Sistema</button>
+  <button type="button" data-set-theme="light" aria-pressed="false">Claro</button>
+  <button type="button" data-set-theme="dark" aria-pressed="false">Oscuro</button>
+  <button type="button" data-set-theme="tokyo-night" aria-pressed="true">Tokyo</button>
+</div>
+
+<script>
+  document.querySelectorAll('[data-set-theme]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var value = button.getAttribute('data-set-theme');
+      if (value === 'system') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', value);
+      }
+      document.querySelectorAll('[data-set-theme]').forEach(function (other) {
+        other.setAttribute('aria-pressed', String(other === button));
+      });
+    });
+  });
+</script>
+</body>
+</html>

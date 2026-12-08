@@ -109,8 +109,8 @@ The closing call-to-action band uses its own pair so it stays legible in every t
 
 | Role | Rule | Source |
 | --- | --- | --- |
-| Sans family | Inter, loaded with `next/font/google` as variable `--font-sans` on `<body>` | `src/app/layout.tsx` |
-| Mono family | Declared as `--font-mono: var(--font-geist-mono)`, never loaded | `src/app/globals.css` |
+| Sans family | Inter, loaded with `next/font/google` as variable `--font-sans-src` on `<body>`, mapped to `--font-sans` | `src/app/layout.tsx`, `src/app/globals.css` |
+| Mono family | JetBrains Mono, loaded with `next/font/google` as variable `--font-mono-src` on `<body>`, mapped to `--font-mono` | `src/app/layout.tsx`, `src/app/globals.css` |
 | `h1` | `text-4xl md:text-5xl lg:text-6xl`, `font-extrabold`, `tracking-tight` | `Heading.tsx` |
 | `h2` | `text-3xl`, `font-bold`, `tracking-tight`, `mb-4` | `Heading.tsx` |
 | `h3` | `text-2xl`, `font-semibold`, `tracking-tight` | `Heading.tsx` |
@@ -161,10 +161,20 @@ Hero headline treatment in `src/app/page.tsx`: two lines, second line in `text-p
 
 ## Known deviations found while capturing (not tokens)
 
-1. `globals.css` maps `--font-sans: var(--font-geist-sans)` and
+1. ~~`globals.css` maps `--font-sans: var(--font-geist-sans)` and
    `--font-mono: var(--font-geist-mono)`, but `layout.tsx` loads **Inter** under the
-   variable `--font-sans` and never defines the Geist variables. The `font-sans`
-   utility therefore resolves to an undefined variable instead of Inter.
+   variable `--font-sans` and never defines the Geist variables.~~ **Resuelto** al
+   implementar `design/home-terminal`: `layout.tsx` carga Inter como `--font-sans-src` y
+   JetBrains Mono como `--font-mono-src`, y `globals.css` mapea `--font-sans` y
+   `--font-mono` a esas variables. Antes de eso ambas utilidades resolvían a una variable
+   inexistente y la página caía al valor por defecto del preflight de Tailwind v4
+   (`ui-sans-serif, system-ui`), no a Inter.
+2. Dos pares de tokens no alcanzan WCAG AA como color de texto y no deberían usarse así:
+   `--muted-foreground` sobre `--muted` (4.40:1 en tema claro; es el mismo 4.39:1 que
+   marcó Lighthouse) y `--destructive` como texto (3.76:1 en claro y 1.99:1 en oscuro,
+   porque en oscuro es `#7f1d1d`, un color de superficie). Regla: el texto pequeño sobre
+   `--muted` usa `--foreground`, y los errores se comunican con texto en `--foreground`
+   más icono y `role="alert"`, no con `--destructive` tipográfico.
 2. ~~Dark theme has no manual switch~~ — resolved: `ThemeToggle` offers Sistema, Claro,
    Oscuro and Tokyo Night, persisted in `localStorage`.
 3. There is no brand color anywhere in the token set; every emphasis is typographic or

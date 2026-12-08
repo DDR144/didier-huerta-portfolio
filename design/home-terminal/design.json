@@ -1,0 +1,27 @@
+{
+  "title": "Home — dirección terminal",
+  "brief": "Rediseño de la home basado en el export de Stitch revisado en design/stitch/: hero con tarjeta de código, marquesina de tecnologías, sobre mí con foto, proyectos, stack y contacto. Construido solo con los tokens de design/system.md para que funcione en los tres temas (claro, oscuro y Tokyo Night), con datos reales de src/data/profile.ts y src/data/projects.ts en lugar de los datos de relleno, más la versión móvil y los estados que la captura estática no mostraba.",
+  "artboards": [
+    {
+      "file": "01-terminal.html",
+      "title": "Terminal (desktop, 1440)",
+      "tradeoff": "Identidad fuerte y muy legible para audiencia técnica, con el perfil expresado como código y el stack como tabla; exige copy real y una foto decente, y al no haber color de marca el acento depende solo de --primary, así que en tema claro se lee como peso tipográfico y no como color.",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "02-movil.html",
+      "title": "Terminal (móvil, 390)",
+      "tradeoff": "Misma jerarquía en una columna, con estadísticas en filas en lugar de tres columnas y el bloque de código desplazable en horizontal; el menú pasa a un sheet lateral, lo que añade un estado que hay que implementar y probar.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "03-estados.html",
+      "title": "Hoja de estados",
+      "tradeoff": "Fija hover, foco visible, menú móvil abierto, error de validación, modal de caso y confirmación de envío en un solo tablero; es documentación de comportamiento, no una pantalla del sitio, y por eso repite fragmentos con medidas reducidas.",
+      "width": 1440,
+      "height": 1000
+    }
+  ]
+}

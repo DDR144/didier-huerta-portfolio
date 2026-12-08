@@ -105,7 +105,7 @@
   .criteria li b { font-weight: 600; }
 
   /* Stack */
-  .case-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .case-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .case-card { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); padding: 20px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); transition: border-color 120ms ease, box-shadow 120ms ease; }
   .case-card:hover { border-color: var(--muted-foreground); box-shadow: 0 2px 6px 0 rgb(0 0 0 / 0.08); }
   .case-meta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted-foreground); }
@@ -241,29 +241,35 @@
       <div class="section-head">
         <div>
           <span class="mono">02 / proyectos</span>
-          <h2 id="projects-title" style="margin-top:10px;">Tres proyectos, el detalle en cada caso</h2>
+          <h2 id="projects-title" style="margin-top:10px;">Cuatro proyectos, el detalle en cada caso</h2>
           <p>El problema, la solución, lo que quedó funcionando y cómo está armado: cada caso completo vive en su propia página.</p>
         </div>
-        <a class="btn btn-ghost btn-sm" href="#">Ver los tres casos</a>
+        <a class="btn btn-ghost btn-sm" href="#">Ver los cuatro casos</a>
       </div>
 
       <div class="case-cards">
         <a class="case-card" href="#">
-          <span class="case-meta">2025 · Full Stack Developer</span>
-          <span class="case-title">DevBlog</span>
-          <span class="case-desc">Plataforma de blog técnico para desarrolladores con panel de administración.</span>
+          <span class="case-meta">2026 · Full Stack Developer</span>
+          <span class="case-title">EternaFlor</span>
+          <span class="case-desc">Sistema de gestión para un negocio de ramos florales: inventario, pedidos, reportes y catálogo público.</span>
           <span class="case-cta">Ver el caso <span aria-hidden="true">→</span></span>
         </a>
         <a class="case-card" href="#">
-          <span class="case-meta">2024 · Frontend Developer</span>
-          <span class="case-title">Joyas Dido</span>
-          <span class="case-desc">Landing page para joyería artesanal con Astro y cero JavaScript del lado del cliente.</span>
+          <span class="case-meta">2026 · Backend Developer</span>
+          <span class="case-title">Order Management</span>
+          <span class="case-desc">Plataforma de pedidos con microservicios, OAuth 2.0/OIDC y trazabilidad de peticiones.</span>
           <span class="case-cta">Ver el caso <span aria-hidden="true">→</span></span>
         </a>
         <a class="case-card" href="#">
           <span class="case-meta">2026 · Full Stack Developer</span>
-          <span class="case-title">Task Management App</span>
-          <span class="case-desc">App Kanban full-stack con autenticación, drag-and-drop y gestión de tareas.</span>
+          <span class="case-title">TaskFlow</span>
+          <span class="case-desc">App Kanban full-stack con autenticación y drag &amp; drop, con pruebas en cada PR.</span>
+          <span class="case-cta">Ver el caso <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="case-card" href="#">
+          <span class="case-meta">2026 · Full Stack Developer</span>
+          <span class="case-title">DevBlog</span>
+          <span class="case-desc">Blog con editor Markdown, SSG/ISR por ruta y SEO dinámico.</span>
           <span class="case-cta">Ver el caso <span aria-hidden="true">→</span></span>
         </a>
       </div>

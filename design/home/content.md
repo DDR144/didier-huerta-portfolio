@@ -59,10 +59,13 @@ profesional, ni ubicación, ni cifras. Un reclutador veía tres proyectos person
 Formación: `Instituto IDAT — Desarrollo de Sistemas de Información` · `Egresado · ene 2024 – abr 2026`
 Idiomas: `Inglés avanzado — Instituto Cultural Peruano Británico` · `Lectura de documentación técnica y comunicación profesional`
 
-### Proyectos — **pospuesto a la próxima iteración**
+### Proyectos — **catálogo decidido (2026-11-04)**
 
-Se mantienen los tres actuales de `src/data/projects.ts` (DevBlog, Joyas Dido, TaskFlow) con la
-estructura problema → solución → resultado. Pendiente para la próxima iteración:
+El sitio muestra ahora los cuatro proyectos con más peso: **EternaFlor**, **Order Management
+Platform**, **TaskFlow** y **DevBlog**. Joyas Dido sale del catálogo: no figura en el CV y no
+tiene pruebas. Contenido tomado del CV maestro (PRD, ADR, pruebas y despliegue).
+
+Pendiente todavía:
 
 - Las capturas reales (`public/projects/*.webp`).
 - Resultados medibles (Lighthouse propio o PageSpeed sobre despliegues).

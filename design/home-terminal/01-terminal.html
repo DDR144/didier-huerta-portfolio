@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="es" data-theme="tokyo-night">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Home — dirección terminal (tokens, tres temas)</title>
+<!--
+  Dirección "terminal" para la home del portafolio.
+  Reglas: solo tokens de design/system.md (src/app/globals.css), sin URLs externas,
+  sin fuentes remotas, contenido real de src/data/profile.ts y src/data/projects.ts.
+  El selector flotante de tema demuestra que la dirección sostiene los tres temas.
+-->
+<style>
+  /* ---------- Tokens: copia literal de src/app/globals.css ---------- */
+  :root {
+    color-scheme: light;
+    --background: hsl(0 0% 100%);
+    --foreground: hsl(240 10% 3.9%);
+    --card: hsl(0 0% 100%);
+    --card-foreground: hsl(240 10% 3.9%);
+    --popover: hsl(0 0% 100%);
+    --popover-foreground: hsl(240 10% 3.9%);
+    --primary: hsl(240 5.9% 10%);
+    --primary-foreground: hsl(0 0% 98%);
+    --secondary: hsl(240 4.8% 95.9%);
+    --secondary-foreground: hsl(240 5.9% 10%);
+    --muted: hsl(240 4.8% 95.9%);
+    --muted-foreground: hsl(240 3.8% 46.1%);
+    --accent: hsl(240 4.8% 95.9%);
+    --accent-foreground: hsl(240 5.9% 10%);
+    --destructive: hsl(0 84.2% 60.2%);
+    --destructive-foreground: hsl(0 0% 98%);
+    --border: hsl(240 5.9% 90%);
+    --input: hsl(240 5.9% 90%);
+    --ring: hsl(240 10% 3.9%);
+    --inverse: hsl(240 10% 3.9%);
+    --inverse-foreground: hsl(0 0% 98%);
+    --radius: 0.5rem;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --background: hsl(240 10% 3.9%);
+      --foreground: hsl(0 0% 98%);
+      --card: hsl(240 10% 3.9%);
+      --card-foreground: hsl(0 0% 98%);
+      --popover: hsl(240 10% 3.9%);
+      --popover-foreground: hsl(0 0% 98%);
+      --primary: hsl(0 0% 98%);
+      --primary-foreground: hsl(240 5.9% 10%);
+      --secondary: hsl(240 3.7% 15.9%);
+      --secondary-foreground: hsl(0 0% 98%);
+      --muted: hsl(240 3.7% 15.9%);
+      --muted-foreground: hsl(240 5% 64.9%);
+      --accent: hsl(240 3.7% 15.9%);
+      --accent-foreground: hsl(0 0% 98%);
+      --destructive: hsl(0 62.8% 30.6%);
+      --destructive-foreground: hsl(0 0% 98%);
+      --border: hsl(240 3.7% 15.9%);
+      --input: hsl(240 3.7% 15.9%);
+      --ring: hsl(240 4.9% 83.9%);
+      --inverse: hsl(0 0% 98%);
+      --inverse-foreground: hsl(240 10% 3.9%);
+    }
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --background: hsl(240 10% 3.9%);
+    --foreground: hsl(0 0% 98%);
+    --card: hsl(240 10% 3.9%);
+    --card-foreground: hsl(0 0% 98%);
+    --popover: hsl(240 10% 3.9%);
+    --popover-foreground: hsl(0 0% 98%);
+    --primary: hsl(0 0% 98%);
+    --primary-foreground: hsl(240 5.9% 10%);
+    --secondary: hsl(240 3.7% 15.9%);
+    --secondary-foreground: hsl(0 0% 98%);
+    --muted: hsl(240 3.7% 15.9%);
+    --muted-foreground: hsl(240 5% 64.9%);
+    --accent: hsl(240 3.7% 15.9%);
+    --accent-foreground: hsl(0 0% 98%);
+    --destructive: hsl(0 62.8% 30.6%);
+    --destructive-foreground: hsl(0 0% 98%);
+    --border: hsl(240 3.7% 15.9%);
+    --input: hsl(240 3.7% 15.9%);
+    --ring: hsl(240 4.9% 83.9%);
+    --inverse: hsl(0 0% 98%);
+    --inverse-foreground: hsl(240 10% 3.9%);
+  }
+  [data-theme="tokyo-night"] {
+    color-scheme: dark;
+    --background: #1a1b26;
+    --foreground: #c0caf5;
+    --card: #1f2335;
+    --card-foreground: #c0caf5;
+    --popover: #1f2335;
+    --popover-foreground: #c0caf5;
+    --primary: #7aa2f7;
+    --primary-foreground: #16161e;
+    --secondary: #292e42;
+    --secondary-foreground: #c0caf5;
+    --muted: #24283b;
+    --muted-foreground: #a9b1d6;
+    --accent: #292e42;
+    --accent-foreground: #c0caf5;
+    --destructive: #f7768e;
+    --destructive-foreground: #16161e;
+    --border: #3b4261;
+    --input: #3b4261;
+    --ring: #7aa2f7;
+    --inverse: #16161e;
+    --inverse-foreground: #c0caf5;
+  }
+
+  /* ---------- Base ---------- */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Rejilla tenue de fondo, dos temas a la vez: usa el borde como tinta. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+  }
+  h1, h2, h3 { margin: 0; letter-spacing: -0.03em; line-height: 1.1; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; z-index: 100;
+    background: var(--primary); color: var(--primary-foreground);
+    padding: 10px 16px; border-radius: 0 0 8px 0; font-size: 14px;
+  }
+  .skip:focus { left: 0; }
+
+  .page { position: relative; z-index: 1; max-width: 1152px; margin: 0 auto; padding: 0 32px; }
+  .mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; }
+  .accent { color: var(--primary); }
+  .muted { color: var(--muted-foreground); }
+
+  /* ---------- Header ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 20; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--background) 88%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .brand .prompt { font-family: var(--font-mono); color: var(--primary); font-size: 15px; }
+  .nav ul { display: flex; gap: 26px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+  .nav ul a { color: var(--muted-foreground); padding: 4px 0; border-bottom: 1px solid transparent; }
+  .nav ul a:hover { color: var(--foreground); border-bottom-color: var(--primary); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--muted);
+    font-family: var(--font-mono); font-size: 11px; color: var(--foreground);
+  }
+  .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--primary); }
+
+  /* ---------- Botones y chips ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px; border-radius: calc(var(--radius) + 2px);
+    font-size: 14px; font-weight: 600; border: 1px solid transparent;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+  .btn-primary:hover { background: color-mix(in srgb, var(--primary) 86%, var(--background)); }
+  .btn-outline { background: var(--card); color: var(--foreground); border-color: var(--input); }
+  .btn-outline:hover { background: var(--accent); border-color: var(--primary); }
+  .btn-sm { padding: 7px 14px; font-size: 13px; font-weight: 500; }
+  .icon-btn {
+    width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: calc(var(--radius) + 2px); border: 1px solid var(--input);
+    background: var(--card); color: var(--muted-foreground);
+  }
+  .icon-btn:hover { color: var(--foreground); border-color: var(--primary); background: var(--accent); }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 9px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--muted);
+    font-family: var(--font-mono); font-size: 11px; color: var(--foreground);
+    white-space: nowrap;
+  }
+  .chip .dot { width: 5px; height: 5px; }
+
+  /* ---------- Secciones ---------- */
+  section { padding: 84px 0; }
+  .sect-head { margin-bottom: 34px; max-width: 62ch; }
+  .sect-head .mono { color: var(--primary); display: block; margin-bottom: 10px; }
+  .sect-head h2 { font-size: 34px; font-weight: 800; }
+  .sect-head p { margin-top: 10px; color: var(--muted-foreground); font-size: 15px; max-width: 58ch; }
+  .rule { height: 1px; background: var(--border); border: 0; margin: 0; }
+
+  /* ---------- Hero ---------- */
+  .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: start; padding-top: 68px; }
+  .hero .kicker { display: inline-flex; align-items: center; gap: 8px; }
+  .hero h1 { font-size: 58px; font-weight: 800; margin: 22px 0 0; }
+  .hero .role { margin-top: 16px; font-size: 17px; color: var(--muted-foreground); font-weight: 500; }
+  .hero .lead { margin-top: 14px; font-size: 15px; line-height: 1.65; color: var(--muted-foreground); max-width: 52ch; }
+  .hero .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+  .hero .ctas .social { display: flex; gap: 8px; margin-left: 4px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--border); }
+  .stat .v { font-family: var(--font-mono); font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
+  .stat .l { margin-top: 2px; color: var(--muted-foreground); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; }
+
+  /* Tarjeta de código */
+  .code { border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); background: var(--card); overflow: hidden; }
+  .code-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--muted); }
+  .code-bar .dots { display: flex; gap: 5px; }
+  .code-bar .dots i { width: 8px; height: 8px; border-radius: 999px; background: var(--border); display: block; }
+  .code-bar .tab { font-family: var(--font-mono); font-size: 11px; color: var(--foreground); }
+  .code pre {
+    margin: 0; padding: 18px 16px; overflow-x: auto;
+    font-family: var(--font-mono); font-size: 12.5px; line-height: 1.85;
+    color: var(--foreground); tab-size: 2;
+  }
+  .code .k { color: var(--muted-foreground); }      /* palabras clave */
+  .code .s { color: var(--primary); }               /* cadenas: el único acento */
+  .code-foot {
+    display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+    border-top: 1px solid var(--border); background: var(--muted);
+    font-family: var(--font-mono); font-size: 11px; color: var(--foreground);
+  }
+  .code-foot .tick { color: var(--primary); }
+
+  /* ---------- Marquesina de tecnologías ---------- */
+  .marquee { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--card); overflow: hidden; padding: 14px 0; }
+  .marquee-track { display: flex; gap: 12px; width: max-content; animation: slide 46s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ---------- Sobre mí ---------- */
+  .about { display: grid; grid-template-columns: 340px 1fr; gap: 40px; align-items: start; }
+  .portrait { border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); background: var(--card); overflow: hidden; }
+  .portrait .frame { position: relative; aspect-ratio: 4 / 5; background: var(--muted); display: block; width: 100%; }
+  .slot-note {
+    position: absolute; left: 10px; bottom: 10px;
+    padding: 3px 8px; border-radius: 999px; border: 1px dashed var(--border);
+    background: color-mix(in srgb, var(--card) 80%, transparent);
+    font-family: var(--font-mono); font-size: 10px; color: var(--foreground);
+  }
+  .portrait .who { padding: 12px 14px; border-top: 1px solid var(--border); }
+  .portrait .who strong { display: block; font-size: 14px; }
+  .portrait .who span { font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground); }
+  .portrait .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 14px; }
+  .about-body p + p { margin-top: 12px; }
+  .about-body p { font-size: 15px; line-height: 1.7; color: var(--muted-foreground); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+  .fact { border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px); background: var(--card); padding: 12px 14px; }
+  .fact .k { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+  .fact .v { margin-top: 4px; font-size: 14px; font-weight: 600; }
+  .track { margin-top: 26px; }
+  .track h3 { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; }
+  .track ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; }
+  .track li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; padding: 11px 0; border-top: 1px solid var(--border); }
+  .track li .idx { font-family: var(--font-mono); font-size: 11px; color: var(--primary); }
+  .track li strong { font-size: 14px; display: block; }
+  .track li span { font-size: 13px; color: var(--muted-foreground); }
+
+  /* ---------- Proyectos ---------- */
+  .featured {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 0;
+    border: 1px solid var(--border); border-radius: calc(var(--radius) + 6px);
+    overflow: hidden; background: var(--card);
+  }
+  .featured .shot { background: var(--muted); border-right: 1px solid var(--border); display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .featured .body { padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+  .featured h3 { font-size: 22px; font-weight: 700; }
+  .featured p { font-size: 14px; line-height: 1.65; color: var(--muted-foreground); }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .link-mono { font-family: var(--font-mono); font-size: 12px; color: var(--primary); border-bottom: 1px solid transparent; }
+  .link-mono:hover { border-bottom-color: var(--primary); }
+  .grid-projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .proj { border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); background: var(--card); overflow: hidden; display: flex; flex-direction: column; transition: border-color 150ms ease, transform 150ms ease; }
+  .proj:hover { border-color: var(--primary); }
+  .proj .shot { background: var(--muted); border-bottom: 1px solid var(--border); }
+  .proj .body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .proj h3 { font-size: 16px; font-weight: 700; }
+  .proj p { font-size: 13px; line-height: 1.55; color: var(--muted-foreground); flex: 1; }
+  .proj .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .proj .tags .chip { font-size: 10px; padding: 2px 7px; }
+
+  /* ---------- Stack ---------- */
+  .stack { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: start; }
+  .radar-card { border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); background: var(--card); padding: 18px; }
+  .radar-card .cap { margin-top: 6px; font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); text-align: center; }
+  .stack-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .stack-col { border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); background: var(--card); padding: 16px; }
+  .stack-col h3 { display: flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .stack-col ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 9px; }
+  .stack-col li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; }
+  .stack-col li .lvl { font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); }
+  .criteria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  .criteria div { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); font-size: 12.5px; }
+
+  /* ---------- Contacto ---------- */
+  .contact { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+  .contact-info { border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); background: var(--card); padding: 20px; }
+  .contact-info .lbl { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted-foreground); }
+  .contact-info .avail { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; font-weight: 600; }
+  .contact-info p.txt { margin-top: 8px; font-size: 13px; line-height: 1.6; color: var(--muted-foreground); }
+  .contact-info dl { margin: 16px 0 0; display: grid; gap: 12px; }
+  .contact-info dt { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+  .contact-info dd { margin: 2px 0 0; font-size: 13.5px; word-break: break-word; }
+  .contact-info .divider { height: 1px; background: var(--border); margin: 16px 0; }
+  .form-card { border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); background: var(--card); padding: 22px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .field label { font-size: 12.5px; font-weight: 600; }
+  .field .hint { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-foreground); }
+  .field input, .field textarea {
+    font: inherit; font-size: 14px; color: var(--foreground);
+    background: var(--background); border: 1px solid var(--input);
+    border-radius: var(--radius); padding: 10px 12px; width: 100%;
+  }
+  .field input:hover, .field textarea:hover { border-color: var(--muted-foreground); }
+  .field textarea { min-height: 104px; resize: vertical; }
+  .consent { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; color: var(--muted-foreground); margin: 4px 0 16px; }
+  .consent input { margin-top: 2px; accent-color: var(--primary); }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--border); background: var(--card); }
+  .foot { max-width: 1152px; margin: 0 auto; padding: 22px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .foot p { font-size: 12px; color: var(--muted-foreground); }
+  .foot .social { display: flex; gap: 8px; }
+
+  /* ---------- Selector de tema (demostración de los tres temas) ---------- */
+  .theme-switch {
+    position: fixed; right: 20px; bottom: 20px; z-index: 40;
+    display: flex; align-items: center; gap: 4px;
+    padding: 5px; border-radius: 999px; border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    backdrop-filter: blur(8px); box-shadow: 0 6px 24px rgb(0 0 0 / 0.14);
+  }
+  .theme-switch .cap { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); padding: 0 6px; }
+  .theme-switch button {
+    font: inherit; font-family: var(--font-mono); font-size: 11px; cursor: pointer;
+    padding: 5px 10px; border-radius: 999px; border: 1px solid transparent;
+    background: transparent; color: var(--muted-foreground);
+  }
+  .theme-switch button:hover { color: var(--foreground); background: var(--muted); }
+  .theme-switch button[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .marquee-track { animation: none !important; width: auto; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav">
+  <a class="brand" href="#inicio"><span class="prompt" aria-hidden="true">&gt;_</span> didier.dev</a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="#inicio" aria-current="page">Inicio</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <span class="status"><span class="dot" aria-hidden="true"></span> Disponible</span>
+    <a class="btn btn-outline btn-sm" href="#contacto">Hablemos</a>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="page">
+
+    <!-- Hero -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div>
+        <span class="chip kicker"><span class="dot" aria-hidden="true"></span> Disponible para contratar</span>
+        <span class="mono muted" style="display:block; margin-top:18px;">// desarrollador full stack · lima, perú</span>
+        <h1 id="hero-title">Hola, soy<br /><span class="accent">Didier Huerta</span></h1>
+        <p class="role">Full Stack · del modelo de datos a la interfaz</p>
+        <p class="lead">
+          Trabajo con TypeScript, React, Next.js, NestJS, Java y Spring Boot sobre PostgreSQL.
+          Construyo de extremo a extremo, con pruebas automatizadas, integración continua y
+          despliegue en producción, y documento las decisiones para que otro equipo pueda continuar.
+        </p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#proyectos">Ver proyectos <span aria-hidden="true">↘</span></a>
+          <a class="btn btn-outline" href="#contacto">Contáctame</a>
+          <div class="social">
+            <a class="icon-btn" href="#contacto" aria-label="Perfil de GitHub">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a class="icon-btn" href="#contacto" aria-label="Perfil de LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05A4.2 4.2 0 0116.6 8.7c3.1 0 4.4 1.9 4.4 5.1V21h-4v-6.1c0-1.5-.5-2.5-1.8-2.5-1 0-1.6.7-1.9 1.4-.1.2-.1.6-.1.9V21H9z"/></svg>
+            </a>
+            <a class="icon-btn" href="#contacto" aria-label="Enviar correo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="v accent">20</div><div class="l">páginas en producción</div></div>
+          <div class="stat"><div class="v">4</div><div class="l">proyectos documentados</div></div>
+          <div class="stat"><div class="v">68</div><div class="l">pruebas automatizadas</div></div>
+        </div>
+      </div>
+
+      <div class="code" aria-label="Perfil en formato de código">
+        <div class="code-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="tab">perfil.ts</span>
+        </div>
+        <pre><code><span class="k">const</span> didier = {
+  rol: <span class="s">'Full Stack Developer'</span>,
+  base: <span class="s">'Lima, Perú'</span>,
+  stack: [
+    <span class="s">'TypeScript'</span>, <span class="s">'React'</span>,
+    <span class="s">'Next.js'</span>, <span class="s">'NestJS'</span>,
+  ],
+  backend: <span class="s">'Java · Spring Boot'</span>,
+  datos: <span class="s">'PostgreSQL'</span>,
+  calidad: <span class="s">'Vitest · Jest · CI'</span>,
+  estado: <span class="s">'disponible'</span>,
+}</code></pre>
+        <div class="code-foot"><span class="tick" aria-hidden="true">✓</span> 20 páginas en producción · 68 pruebas en CI</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Marquesina de tecnologías -->
+  <div class="marquee" aria-label="Tecnologías que uso">
+    <div class="marquee-track">
+      <span class="chip"><span class="dot"></span>TypeScript</span>
+      <span class="chip"><span class="dot"></span>React</span>
+      <span class="chip"><span class="dot"></span>Next.js</span>
+      <span class="chip"><span class="dot"></span>Tailwind CSS</span>
+      <span class="chip"><span class="dot"></span>NestJS</span>
+      <span class="chip"><span class="dot"></span>Node.js</span>
+      <span class="chip"><span class="dot"></span>Java 17</span>
+      <span class="chip"><span class="dot"></span>Spring Boot</span>
+      <span class="chip"><span class="dot"></span>PostgreSQL</span>
+      <span class="chip"><span class="dot"></span>Prisma</span>
+      <span class="chip"><span class="dot"></span>Drizzle ORM</span>
+      <span class="chip"><span class="dot"></span>Docker</span>
+      <span class="chip"><span class="dot"></span>GitHub Actions</span>
+      <span class="chip"><span class="dot"></span>Keycloak</span>
+      <span class="chip"><span class="dot"></span>Vitest</span>
+      <span aria-hidden="true" style="display:contents">
+        <span class="chip"><span class="dot"></span>TypeScript</span>
+        <span class="chip"><span class="dot"></span>React</span>
+        <span class="chip"><span class="dot"></span>Next.js</span>
+        <span class="chip"><span class="dot"></span>Tailwind CSS</span>
+        <span class="chip"><span class="dot"></span>NestJS</span>
+        <span class="chip"><span class="dot"></span>Node.js</span>
+        <span class="chip"><span class="dot"></span>Java 17</span>
+        <span class="chip"><span class="dot"></span>Spring Boot</span>
+        <span class="chip"><span class="dot"></span>PostgreSQL</span>
+        <span class="chip"><span class="dot"></span>Prisma</span>
+        <span class="chip"><span class="dot"></span>Drizzle ORM</span>
+        <span class="chip"><span class="dot"></span>Docker</span>
+        <span class="chip"><span class="dot"></span>GitHub Actions</span>
+        <span class="chip"><span class="dot"></span>Keycloak</span>
+        <span class="chip"><span class="dot"></span>Vitest</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="page">
+    <!-- Sobre mí -->
+    <section id="sobre-mi" aria-labelledby="about-title">
+      <div class="sect-head">
+        <span class="mono">// sobre mí</span>
+        <h2 id="about-title">Un poco sobre mí</h2>
+        <p>De dónde vengo, con qué trabajo y qué estoy buscando ahora.</p>
+      </div>
+      <div class="about">
+        <div>
+          <div class="portrait">
+            <div class="frame">
+              <!-- Retrato abstracto provisional: el artboard no puede cargar la foto real. -->
+              <svg viewBox="0 0 320 400" width="100%" height="100%" role="img" aria-label="Retrato provisional de Didier Huerta">
+                <defs>
+                  <linearGradient id="bgp" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--muted)" />
+                    <stop offset="100%" stop-color="var(--card)" />
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="400" fill="url(#bgp)" />
+                <circle cx="160" cy="150" r="66" fill="none" stroke="var(--primary)" stroke-width="2" opacity="0.55" />
+                <circle cx="160" cy="132" r="38" fill="var(--border)" />
+                <path d="M92 300c0-38 30-68 68-68s68 30 68 68v20H92z" fill="var(--border)" />
+                <rect x="132" y="120" width="26" height="22" rx="6" fill="none" stroke="var(--muted-foreground)" stroke-width="2" />
+                <rect x="162" y="120" width="26" height="22" rx="6" fill="none" stroke="var(--muted-foreground)" stroke-width="2" />
+                <path d="M158 131h4" stroke="var(--muted-foreground)" stroke-width="2" />
+                <path d="M146 330h28" stroke="var(--primary)" stroke-width="2" opacity="0.6" />
+                <text x="160" y="372" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="var(--muted-foreground)">perfil.svg</text>
+              </svg>
+              <span class="slot-note">slot: foto real</span>
+            </div>
+            <div class="who">
+              <strong>Didier Huerta Rojas</strong>
+              <span>Full Stack Developer · Lima, Perú</span>
+            </div>
+            <div class="chips">
+              <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Next.js</span>
+              <span class="chip">NestJS</span><span class="chip">Java</span><span class="chip">PostgreSQL</span>
+              <span class="chip">Docker</span><span class="chip">Vitest</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-body">
+          <p>
+            Soy desarrollador full stack con formación en Desarrollo de Sistemas de Información.
+            Mi experiencia en producción está en frontend con React y Next.js, trabajando con
+            diseño responsive, metadatos SEO y accesibilidad sobre un sitio corporativo real.
+          </p>
+          <p>
+            Del lado del servidor construyo APIs con NestJS y Prisma, y servicios con Java y
+            Spring Boot sobre PostgreSQL. Me interesa el tramo completo del problema: el modelo
+            de datos, la validación, las pruebas y el despliegue, no solo la pantalla.
+          </p>
+          <div class="facts">
+            <div class="fact">
+              <div class="k">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 1114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                Ubicación
+              </div>
+              <div class="v">Lima, Perú · UTC-5</div>
+            </div>
+            <div class="fact">
+              <div class="k">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17V7a3 3 0 013-3h10a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3z"/><path d="M8 9h8M8 13h5"/></svg>
+                Enfoque
+              </div>
+              <div class="v">Full Stack · TypeScript + Java</div>
+            </div>
+            <div class="fact">
+              <div class="k">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+                Calidad
+              </div>
+              <div class="v">68 pruebas · CI en cada PR</div>
+            </div>
+            <div class="fact">
+              <div class="k">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                Estado
+              </div>
+              <div class="v">Disponibilidad inmediata</div>
+            </div>
+          </div>
+
+          <div class="track">
+            <h3>// trayectoria</h3>
+            <ol>
+              <li>
+                <span class="idx mono" aria-hidden="true">01</span>
+                <div>
+                  <strong>Desarrollador Full Stack — NHL Decoración Comercial</strong>
+                  <span>dic 2025 – abr 2026 · 20 de 22 páginas de servicio en producción con Next.js y React.</span>
+                </div>
+              </li>
+              <li>
+                <span class="idx mono" aria-hidden="true">02</span>
+                <div>
+                  <strong>Egresado en Desarrollo de Sistemas de Información — Instituto IDAT</strong>
+                  <span>ene 2024 – abr 2026 · formación en backend, bases de datos y arquitectura.</span>
+                </div>
+              </li>
+              <li>
+                <span class="idx mono" aria-hidden="true">03</span>
+                <div>
+                  <strong>Inglés avanzado — Instituto Cultural Peruano Británico</strong>
+                  <span>Lectura de documentación técnica y comunicación profesional.</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="rule" />
+
+  <div class="page">
+    <!-- Proyectos -->
+    <section id="proyectos" aria-labelledby="projects-title">
+      <div class="sect-head">
+        <span class="mono">// proyectos</span>
+        <h2 id="projects-title">Cosas que he construido</h2>
+        <p>Cuatro proyectos documentados. Cada caso explica el problema, la solución y el resultado medido.</p>
+      </div>
+
+      <article class="featured">
+        <div class="shot">
+          <!-- Maqueta de captura: representa el catálogo real de EternaFlor. -->
+          <svg viewBox="0 0 480 340" width="100%" role="img" aria-label="Maqueta del catálogo público de EternaFlor">
+            <rect x="0" y="0" width="480" height="340" rx="10" fill="var(--background)" stroke="var(--border)" />
+            <rect x="0" y="0" width="480" height="34" rx="10" fill="var(--muted)" />
+            <circle cx="18" cy="17" r="4" fill="var(--border)" /><circle cx="32" cy="17" r="4" fill="var(--border)" /><circle cx="46" cy="17" r="4" fill="var(--border)" />
+            <rect x="60" y="12" width="120" height="10" rx="5" fill="var(--border)" />
+            <rect x="16" y="52" width="140" height="12" rx="6" fill="var(--foreground)" opacity="0.5" />
+            <rect x="16" y="74" width="96" height="8" rx="4" fill="var(--border)" />
+            <rect x="16" y="100" width="70" height="20" rx="10" fill="var(--primary)" opacity="0.85" />
+            <rect x="92" y="100" width="70" height="20" rx="10" fill="var(--muted)" stroke="var(--border)" />
+            <g fill="var(--muted)" stroke="var(--border)">
+              <rect x="16" y="140" width="140" height="90" rx="8" />
+              <rect x="170" y="140" width="140" height="90" rx="8" />
+              <rect x="324" y="140" width="140" height="90" rx="8" />
+              <rect x="16" y="242" width="140" height="80" rx="8" />
+              <rect x="170" y="242" width="140" height="80" rx="8" />
+              <rect x="324" y="242" width="140" height="80" rx="8" />
+            </g>
+            <g fill="var(--primary)" opacity="0.55">
+              <circle cx="86" cy="185" r="18" /><circle cx="240" cy="185" r="18" /><circle cx="394" cy="185" r="18" />
+              <circle cx="86" cy="282" r="16" /><circle cx="240" cy="282" r="16" /><circle cx="394" cy="282" r="16" />
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="mono muted">// proyecto principal</span>
+          <h3>EternaFlor</h3>
+          <p>
+            Sistema de gestión para un negocio de ramos florales: inventario, costeo por receta,
+            pedidos, reportes y catálogo público. API con NestJS y Prisma sobre PostgreSQL,
+            frontend con Next.js 16 y React 19. En producción, con 34 pruebas y Lighthouse 100.
+          </p>
+          <div class="tags" style="display:flex; flex-wrap:wrap; gap:5px;">
+            <span class="chip">NestJS</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span>
+            <span class="chip">Next.js</span><span class="chip">JWT</span><span class="chip">Cloudinary</span>
+          </div>
+          <div class="links">
+            <a class="link-mono" href="#proyectos">Ver caso completo ↗</a>
+            <span class="chip">2026 · Full Stack</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid-projects">
+        <article class="proj">
+          <div class="shot">
+            <svg viewBox="0 0 320 180" width="100%" role="img" aria-label="Maqueta de la documentación OpenAPI de Order Management Platform">
+              <rect width="320" height="180" fill="var(--muted)" />
+              <rect x="14" y="14" width="292" height="26" rx="6" fill="var(--background)" stroke="var(--border)" />
+              <rect x="24" y="23" width="60" height="8" rx="4" fill="var(--primary)" opacity="0.7" />
+              <g fill="var(--background)" stroke="var(--border)">
+                <rect x="14" y="50" width="292" height="22" rx="5" />
+                <rect x="14" y="78" width="292" height="22" rx="5" />
+                <rect x="14" y="106" width="292" height="22" rx="5" />
+                <rect x="14" y="134" width="292" height="22" rx="5" />
+              </g>
+              <g fill="var(--muted-foreground)" opacity="0.7">
+                <rect x="24" y="57" width="34" height="8" rx="4" /><rect x="70" y="57" width="120" height="8" rx="4" />
+                <rect x="24" y="85" width="34" height="8" rx="4" /><rect x="70" y="85" width="90" height="8" rx="4" />
+                <rect x="24" y="113" width="34" height="8" rx="4" /><rect x="70" y="113" width="140" height="8" rx="4" />
+                <rect x="24" y="141" width="34" height="8" rx="4" /><rect x="70" y="141" width="100" height="8" rx="4" />
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Order Management Platform</h3>
+            <p>Microservicios de pedidos e inventario con Spring Cloud Gateway, OAuth 2.0 / OIDC sobre Keycloak y trazabilidad X-Trace-Id.</p>
+            <div class="tags"><span class="chip">Java 17</span><span class="chip">Spring Boot</span><span class="chip">Keycloak</span><span class="chip">Docker</span></div>
+            <a class="link-mono" href="#proyectos">Ver caso completo ↗</a>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="shot">
+            <svg viewBox="0 0 320 180" width="100%" role="img" aria-label="Maqueta del tablero Kanban de TaskFlow">
+              <rect width="320" height="180" fill="var(--muted)" />
+              <g fill="var(--background)" stroke="var(--border)">
+                <rect x="14" y="16" width="92" height="148" rx="6" />
+                <rect x="114" y="16" width="92" height="148" rx="6" />
+                <rect x="214" y="16" width="92" height="148" rx="6" />
+              </g>
+              <g fill="var(--primary)" opacity="0.5">
+                <rect x="24" y="28" width="72" height="26" rx="4" />
+                <rect x="124" y="28" width="72" height="26" rx="4" />
+                <rect x="224" y="28" width="72" height="26" rx="4" />
+              </g>
+              <g fill="var(--border)">
+                <rect x="24" y="62" width="72" height="34" rx="4" />
+                <rect x="24" y="102" width="72" height="34" rx="4" />
+                <rect x="124" y="62" width="72" height="34" rx="4" />
+                <rect x="124" y="102" width="72" height="34" rx="4" />
+                <rect x="224" y="62" width="72" height="34" rx="4" />
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>TaskFlow</h3>
+            <p>Tablero Kanban por proyecto con drag &amp; drop, Better Auth y Drizzle sobre PostgreSQL; 12 pruebas en cada PR.</p>
+            <div class="tags"><span class="chip">Next.js</span><span class="chip">Drizzle</span><span class="chip">Better Auth</span><span class="chip">Vitest</span></div>
+            <a class="link-mono" href="#proyectos">Ver caso completo ↗</a>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="shot">
+            <svg viewBox="0 0 320 180" width="100%" role="img" aria-label="Maqueta del listado de artículos de DevBlog">
+              <rect width="320" height="180" fill="var(--muted)" />
+              <rect x="14" y="14" width="180" height="14" rx="7" fill="var(--foreground)" opacity="0.4" />
+              <g fill="var(--background)" stroke="var(--border)">
+                <rect x="14" y="40" width="292" height="40" rx="6" />
+                <rect x="14" y="88" width="292" height="40" rx="6" />
+                <rect x="14" y="136" width="292" height="34" rx="6" />
+              </g>
+              <g fill="var(--primary)" opacity="0.5">
+                <rect x="24" y="52" width="90" height="8" rx="4" />
+                <rect x="24" y="100" width="120" height="8" rx="4" />
+                <rect x="24" y="148" width="80" height="8" rx="4" />
+              </g>
+              <g fill="var(--muted-foreground)" opacity="0.45">
+                <rect x="24" y="66" width="150" height="6" rx="3" />
+                <rect x="24" y="114" width="170" height="6" rx="3" />
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>DevBlog</h3>
+            <p>Blog con SSG/ISR de 300 s, Markdown renderizado en servidor, SEO dinámico con JSON-LD y panel protegido con JWT.</p>
+            <div class="tags"><span class="chip">Next.js</span><span class="chip">Prisma</span><span class="chip">MDX</span><span class="chip">SEO</span></div>
+            <a class="link-mono" href="#proyectos">Ver caso completo ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <hr class="rule" />
+
+  <div class="page">
+    <!-- Stack -->
+    <section id="stack" aria-labelledby="stack-title">
+      <div class="sect-head">
+        <span class="mono">// stack</span>
+        <h2 id="stack-title">Mi stack tecnológico</h2>
+        <p>Las tecnologías con las que trabajo a diario: sin barras de porcentaje, solo lo que uso y dónde lo uso.</p>
+      </div>
+
+      <div class="stack">
+        <div class="radar-card">
+          <svg viewBox="0 0 260 260" width="100%" role="img" aria-label="Mapa del stack en cuatro áreas: frontend, backend, datos y herramientas">
+            <g stroke="var(--border)" fill="none">
+              <circle cx="130" cy="130" r="34" /><circle cx="130" cy="130" r="58" /><circle cx="130" cy="130" r="82" /><circle cx="130" cy="130" r="104" />
+              <path d="M130 26v208M26 130h208" />
+            </g>
+            <polygon points="130,40 214,130 130,196 62,130" fill="var(--primary)" fill-opacity="0.16" stroke="var(--primary)" stroke-width="2" />
+            <g fill="var(--primary)">
+              <circle cx="130" cy="40" r="4" /><circle cx="214" cy="130" r="4" /><circle cx="130" cy="196" r="4" /><circle cx="62" cy="130" r="4" />
+            </g>
+            <g font-family="ui-monospace, monospace" font-size="10" fill="var(--muted-foreground)" text-anchor="middle">
+              <text x="130" y="18">Frontend</text>
+              <text x="130" y="252">Backend</text>
+              <text x="242" y="133">Datos</text>
+              <text x="20" y="133">Tools</text>
+            </g>
+            <text x="130" y="135" font-family="ui-monospace, monospace" font-size="11" fill="var(--foreground)" text-anchor="middle">stack.ts</text>
+          </svg>
+          <p class="cap">4 áreas · 16 tecnologías en uso</p>
+        </div>
+
+        <div class="stack-cols">
+          <div class="stack-col">
+            <h3><span class="dot" aria-hidden="true"></span> Frontend</h3>
+            <ul>
+              <li><span>React 19</span><span class="lvl">diario</span></li>
+              <li><span>Next.js 16</span><span class="lvl">diario</span></li>
+              <li><span>TypeScript</span><span class="lvl">diario</span></li>
+              <li><span>Tailwind CSS v4</span><span class="lvl">diario</span></li>
+              <li><span>shadcn/ui</span><span class="lvl">proyectos</span></li>
+            </ul>
+          </div>
+          <div class="stack-col">
+            <h3><span class="dot" aria-hidden="true"></span> Backend &amp; datos</h3>
+            <ul>
+              <li><span>NestJS</span><span class="lvl">producción</span></li>
+              <li><span>Node.js</span><span class="lvl">diario</span></li>
+              <li><span>Java 17 · Spring Boot</span><span class="lvl">proyectos</span></li>
+              <li><span>PostgreSQL</span><span class="lvl">diario</span></li>
+              <li><span>Prisma · Drizzle</span><span class="lvl">proyectos</span></li>
+            </ul>
+          </div>
+          <div class="stack-col">
+            <h3><span class="dot" aria-hidden="true"></span> Herramientas</h3>
+            <ul>
+              <li><span>Git · GitHub</span><span class="lvl">diario</span></li>
+              <li><span>GitHub Actions</span><span class="lvl">producción</span></li>
+              <li><span>Docker</span><span class="lvl">proyectos</span></li>
+              <li><span>Vitest · Jest · JUnit</span><span class="lvl">diario</span></li>
+              <li><span>Vercel · Render</span><span class="lvl">despliegue</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="criteria">
+        <div><span class="dot" aria-hidden="true"></span> Accesible por defecto</div>
+        <div><span class="dot" aria-hidden="true"></span> Rápido donde se nota</div>
+        <div><span class="dot" aria-hidden="true"></span> Lógica en el servidor</div>
+        <div><span class="dot" aria-hidden="true"></span> Fácil de retomar</div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" aria-labelledby="contact-title">
+      <div class="sect-head">
+        <span class="mono">// contacto</span>
+        <h2 id="contact-title">Hablemos de tu proyecto</h2>
+        <p>Un proyecto, una práctica o una vacante: escribe y respondo en menos de 24 horas.</p>
+      </div>
+
+      <div class="contact">
+        <div class="contact-info">
+          <span class="lbl">Información</span>
+          <p class="avail"><span class="dot" aria-hidden="true"></span> Disponibilidad inmediata</p>
+          <p class="txt">Full Stack, frontend o backend. Presencial, híbrido o remoto desde Lima, Perú.</p>
+          <div class="divider"></div>
+          <dl>
+            <div>
+              <dt>Email</dt>
+              <dd>didier.huerta.dev@gmail.com</dd>
+            </div>
+            <div>
+              <dt>Ubicación</dt>
+              <dd>Lima, Perú · UTC-5</dd>
+            </div>
+            <div>
+              <dt>Tiempo de respuesta</dt>
+              <dd>Menos de 24 horas</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="form-card" aria-label="Formulario de contacto">
+          <div class="field-row">
+            <div class="field">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" aria-describedby="email-hint" />
+              <span class="hint" id="email-hint">Respondo a esta dirección.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Cuéntame qué necesitas, el plazo y el alcance."></textarea>
+            <span class="hint">Máximo 1.000 caracteres.</span>
+          </div>
+          <label class="consent" for="consentimiento">
+            <input id="consentimiento" name="consentimiento" type="checkbox" />
+            <span>Acepto el tratamiento de mis datos para responder a este mensaje.</span>
+          </label>
+          <button class="btn btn-primary" type="submit">Enviar mensaje <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <a class="brand" href="#inicio"><span class="prompt" aria-hidden="true">&gt;_</span> didier.dev</a>
+    <p>Diseñado y desarrollado con Next.js y Tailwind. © 2026 Didier Huerta.</p>
+    <div class="social">
+      <a class="icon-btn" href="#contacto" aria-label="GitHub /DDR144">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      <a class="icon-btn" href="#contacto" aria-label="LinkedIn /in/didier-huerta">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05A4.2 4.2 0 0116.6 8.7c3.1 0 4.4 1.9 4.4 5.1V21h-4v-6.1c0-1.5-.5-2.5-1.8-2.5-1 0-1.6.7-1.9 1.4-.1.2-.1.6-.1.9V21H9z"/></svg>
+      </a>
+      <a class="icon-btn" href="#contacto" aria-label="Email didier.huerta.dev@gmail.com">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Selector de tema: demuestra que la dirección sostiene los tres temas del proyecto. -->
+<div class="theme-switch" role="group" aria-label="Probar tema">
+  <span class="cap">Tema</span>
+  <button type="button" data-set-theme="system" aria-pressed="false">Sistema</button>
+  <button type="button" data-set-theme="light" aria-pressed="false">Claro</button>
+  <button type="button" data-set-theme="dark" aria-pressed="false">Oscuro</button>
+  <button type="button" data-set-theme="tokyo-night" aria-pressed="true">Tokyo</button>
+</div>
+
+<script>
+  // "Sistema" quita el atributo y devuelve el control a prefers-color-scheme.
+  document.querySelectorAll('[data-set-theme]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var value = button.getAttribute('data-set-theme');
+      if (value === 'system') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', value);
+      }
+      document.querySelectorAll('[data-set-theme]').forEach(function (other) {
+        other.setAttribute('aria-pressed', String(other === button));
+      });
+    });
+  });
+</script>
+</body>
+</html>

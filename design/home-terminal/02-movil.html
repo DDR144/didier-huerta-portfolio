@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="es" data-theme="tokyo-night">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Home — dirección terminal, móvil 390 px</title>
+<!--
+  Misma dirección que 01-terminal.html en viewport de 390 px.
+  Solo tokens de design/system.md, sin URLs externas, contenido real.
+  El menú abierto y los demás estados viven en 03-estados.html.
+-->
+<style>
+  :root {
+    color-scheme: light;
+    --background: hsl(0 0% 100%); --foreground: hsl(240 10% 3.9%);
+    --card: hsl(0 0% 100%); --card-foreground: hsl(240 10% 3.9%);
+    --popover: hsl(0 0% 100%); --popover-foreground: hsl(240 10% 3.9%);
+    --primary: hsl(240 5.9% 10%); --primary-foreground: hsl(0 0% 98%);
+    --secondary: hsl(240 4.8% 95.9%); --secondary-foreground: hsl(240 5.9% 10%);
+    --muted: hsl(240 4.8% 95.9%); --muted-foreground: hsl(240 3.8% 46.1%);
+    --accent: hsl(240 4.8% 95.9%); --accent-foreground: hsl(240 5.9% 10%);
+    --destructive: hsl(0 84.2% 60.2%); --destructive-foreground: hsl(0 0% 98%);
+    --border: hsl(240 5.9% 90%); --input: hsl(240 5.9% 90%); --ring: hsl(240 10% 3.9%);
+    --inverse: hsl(240 10% 3.9%); --inverse-foreground: hsl(0 0% 98%);
+    --radius: 0.5rem;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --background: hsl(240 10% 3.9%); --foreground: hsl(0 0% 98%);
+      --card: hsl(240 10% 3.9%); --card-foreground: hsl(0 0% 98%);
+      --popover: hsl(240 10% 3.9%); --popover-foreground: hsl(0 0% 98%);
+      --primary: hsl(0 0% 98%); --primary-foreground: hsl(240 5.9% 10%);
+      --secondary: hsl(240 3.7% 15.9%); --secondary-foreground: hsl(0 0% 98%);
+      --muted: hsl(240 3.7% 15.9%); --muted-foreground: hsl(240 5% 64.9%);
+      --accent: hsl(240 3.7% 15.9%); --accent-foreground: hsl(0 0% 98%);
+      --destructive: hsl(0 62.8% 30.6%); --destructive-foreground: hsl(0 0% 98%);
+      --border: hsl(240 3.7% 15.9%); --input: hsl(240 3.7% 15.9%); --ring: hsl(240 4.9% 83.9%);
+      --inverse: hsl(0 0% 98%); --inverse-foreground: hsl(240 10% 3.9%);
+    }
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --background: hsl(240 10% 3.9%); --foreground: hsl(0 0% 98%);
+    --card: hsl(240 10% 3.9%); --card-foreground: hsl(0 0% 98%);
+    --popover: hsl(240 10% 3.9%); --popover-foreground: hsl(0 0% 98%);
+    --primary: hsl(0 0% 98%); --primary-foreground: hsl(240 5.9% 10%);
+    --secondary: hsl(240 3.7% 15.9%); --secondary-foreground: hsl(0 0% 98%);
+    --muted: hsl(240 3.7% 15.9%); --muted-foreground: hsl(240 5% 64.9%);
+    --accent: hsl(240 3.7% 15.9%); --accent-foreground: hsl(0 0% 98%);
+    --destructive: hsl(0 62.8% 30.6%); --destructive-foreground: hsl(0 0% 98%);
+    --border: hsl(240 3.7% 15.9%); --input: hsl(240 3.7% 15.9%); --ring: hsl(240 4.9% 83.9%);
+    --inverse: hsl(0 0% 98%); --inverse-foreground: hsl(240 10% 3.9%);
+  }
+  [data-theme="tokyo-night"] {
+    color-scheme: dark;
+    --background: #1a1b26; --foreground: #c0caf5;
+    --card: #1f2335; --card-foreground: #c0caf5;
+    --popover: #1f2335; --popover-foreground: #c0caf5;
+    --primary: #7aa2f7; --primary-foreground: #16161e;
+    --secondary: #292e42; --secondary-foreground: #c0caf5;
+    --muted: #24283b; --muted-foreground: #a9b1d6;
+    --accent: #292e42; --accent-foreground: #c0caf5;
+    --destructive: #f7768e; --destructive-foreground: #16161e;
+    --border: #3b4261; --input: #3b4261; --ring: #7aa2f7;
+    --inverse: #16161e; --inverse-foreground: #c0caf5;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--background); color: var(--foreground);
+    font-family: var(--font-sans); font-size: 15px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { margin: 0; letter-spacing: -0.03em; line-height: 1.12; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+  .mono { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; }
+  .muted { color: var(--muted-foreground); }
+  .accent { color: var(--primary); }
+  .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--primary); flex: none; }
+  .pad { padding: 0 20px; }
+
+  /* Header */
+  .nav {
+    position: sticky; top: 0; z-index: 20; height: 56px; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--background) 90%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .brand { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; }
+  .brand .prompt { font-family: var(--font-mono); color: var(--primary); font-size: 14px; }
+  .menu-btn {
+    width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 8px; border: 1px solid var(--input); background: var(--card); color: var(--foreground);
+  }
+
+  /* Botones y chips */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 16px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    border: 1px solid transparent; min-height: 44px;
+  }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+  .btn-outline { background: var(--card); color: var(--foreground); border-color: var(--input); }
+  .btn-block { width: 100%; }
+  .icon-btn {
+    width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 10px; border: 1px solid var(--input); background: var(--card); color: var(--muted-foreground);
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--muted);
+    font-family: var(--font-mono); font-size: 10px; color: var(--foreground); white-space: nowrap;
+  }
+
+  section { padding: 48px 0; }
+  .sect-head { margin-bottom: 22px; }
+  .sect-head .mono { display: block; color: var(--primary); margin-bottom: 8px; }
+  .sect-head h2 { font-size: 26px; font-weight: 800; }
+  .sect-head p { margin-top: 8px; font-size: 14px; color: var(--muted-foreground); }
+  hr.rule { border: 0; height: 1px; background: var(--border); margin: 0; }
+
+  /* Hero */
+  .hero { padding-top: 30px; }
+  .hero h1 { font-size: 34px; font-weight: 800; margin-top: 16px; }
+  .hero .role { margin-top: 12px; font-size: 15px; color: var(--muted-foreground); font-weight: 500; }
+  .hero .lead { margin-top: 12px; font-size: 14px; line-height: 1.65; color: var(--muted-foreground); }
+  .ctas { display: grid; gap: 10px; margin-top: 20px; }
+  .social { display: flex; gap: 8px; }
+
+  .stats { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 6px; }
+  .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .stat .v { font-family: var(--font-mono); font-size: 22px; font-weight: 700; }
+  .stat .l { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-foreground); text-align: right; max-width: 60%; line-height: 1.35; }
+
+  /* Código: se desplaza en horizontal, nunca se corta */
+  .code { margin-top: 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); overflow: hidden; }
+  .code-bar { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid var(--border); background: var(--muted); }
+  .code-bar .dots { display: flex; gap: 4px; }
+  .code-bar i { width: 7px; height: 7px; border-radius: 999px; background: var(--border); display: block; }
+  .code-bar .tab { font-family: var(--font-mono); font-size: 10.5px; color: var(--foreground); }
+  .code pre {
+    margin: 0; padding: 14px 12px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    font-family: var(--font-mono); font-size: 11px; line-height: 1.8; color: var(--foreground);
+  }
+  .code .k { color: var(--muted-foreground); }
+  .code .s { color: var(--primary); }
+  .code-foot { padding: 9px 12px; border-top: 1px solid var(--border); background: var(--muted); font-family: var(--font-mono); font-size: 10px; color: var(--foreground); }
+  .code-foot .tick { color: var(--primary); }
+
+  /* Marquesina */
+  .marquee { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--card); overflow: hidden; padding: 11px 0; }
+  .marquee-track { display: flex; gap: 8px; width: max-content; animation: slide 40s linear infinite; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Sobre mí */
+  .portrait { border: 1px solid var(--border); border-radius: 12px; background: var(--card); overflow: hidden; }
+  .portrait .frame { position: relative; aspect-ratio: 4 / 5; background: var(--muted); }
+  .slot-note {
+    position: absolute; left: 8px; bottom: 8px; padding: 3px 7px; border-radius: 999px;
+    border: 1px dashed var(--border); background: color-mix(in srgb, var(--card) 82%, transparent);
+    font-family: var(--font-mono); font-size: 9.5px; color: var(--foreground);
+  }
+  .portrait .who { padding: 10px 12px; border-top: 1px solid var(--border); }
+  .portrait .who strong { display: block; font-size: 13.5px; }
+  .portrait .who span { font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); }
+  .portrait .chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 12px 12px; }
+  .about-body { margin-top: 18px; }
+  .about-body p { font-size: 14px; line-height: 1.7; color: var(--muted-foreground); }
+  .about-body p + p { margin-top: 10px; }
+  .facts { display: grid; gap: 8px; margin-top: 18px; }
+  .fact { border: 1px solid var(--border); border-radius: 10px; background: var(--card); padding: 11px 12px; }
+  .fact .k { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+  .fact .v { margin-top: 3px; font-size: 13.5px; font-weight: 600; }
+  .track { margin-top: 20px; }
+  .track h3 { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; }
+  .track ol { list-style: none; margin: 10px 0 0; padding: 0; }
+  .track li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; padding: 10px 0; border-top: 1px solid var(--border); }
+  .track li .idx { font-family: var(--font-mono); font-size: 10px; color: var(--primary); }
+  .track li strong { display: block; font-size: 13.5px; }
+  .track li span { font-size: 12.5px; color: var(--muted-foreground); }
+
+  /* Proyectos */
+  .featured, .proj { border: 1px solid var(--border); border-radius: 12px; background: var(--card); overflow: hidden; }
+  .featured .shot, .proj .shot { background: var(--muted); border-bottom: 1px solid var(--border); padding: 12px; }
+  .proj .shot { padding: 10px; }
+  .featured .body, .proj .body { padding: 16px; }
+  .featured h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+  .featured p, .proj p { font-size: 13.5px; line-height: 1.6; color: var(--muted-foreground); }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 11px 0; }
+  .link-mono { font-family: var(--font-mono); font-size: 12px; color: var(--primary); display: inline-flex; min-height: 32px; align-items: center; }
+  .proj + .proj, .featured + .proj { margin-top: 12px; }
+  .proj h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+
+  /* Stack */
+  .radar-card { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 14px; }
+  .radar-card .cap { margin-top: 4px; font-family: var(--font-mono); font-size: 9.5px; color: var(--muted-foreground); text-align: center; }
+  .stack-col { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 14px; margin-top: 10px; }
+  .stack-col h3 { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+  .stack-col ul { list-style: none; margin: 9px 0 0; padding: 0; display: grid; gap: 8px; }
+  .stack-col li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+  .stack-col li .lvl { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted-foreground); }
+  .criteria { display: grid; gap: 8px; margin-top: 12px; }
+  .criteria div { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); font-size: 12.5px; }
+
+  /* Contacto */
+  .contact-info, .form-card { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 16px; }
+  .contact-info .lbl { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted-foreground); }
+  .contact-info .avail { display: flex; align-items: center; gap: 7px; margin-top: 9px; font-size: 13px; font-weight: 600; }
+  .contact-info .txt { margin-top: 7px; font-size: 12.5px; line-height: 1.6; color: var(--muted-foreground); }
+  .contact-info dl { margin: 14px 0 0; display: grid; gap: 11px; }
+  .contact-info dt { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+  .contact-info dd { margin: 2px 0 0; font-size: 13px; word-break: break-word; }
+  .contact-info .divider { height: 1px; background: var(--border); margin: 14px 0; }
+  .form-card { margin-top: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+  .field label { font-size: 12.5px; font-weight: 600; }
+  .field .hint { font-family: var(--font-mono); font-size: 10px; color: var(--muted-foreground); }
+  .field input, .field textarea {
+    font: inherit; font-size: 15px; color: var(--foreground); background: var(--background);
+    border: 1px solid var(--input); border-radius: 8px; padding: 11px 12px; width: 100%; min-height: 44px;
+  }
+  .field textarea { min-height: 100px; resize: vertical; }
+  .consent { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; color: var(--muted-foreground); margin: 2px 0 14px; }
+  .consent input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--primary); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); background: var(--card); padding: 22px 20px 26px; text-align: center; }
+  footer .brand { justify-content: center; }
+  footer p { margin: 8px 0 14px; font-size: 11.5px; color: var(--muted-foreground); }
+  footer .social { justify-content: center; }
+
+  /* Selector de tema compacto */
+  .theme-switch {
+    position: fixed; right: 12px; bottom: 12px; z-index: 40; display: flex; gap: 2px;
+    padding: 4px; border-radius: 999px; border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+  }
+  .theme-switch button {
+    font-family: var(--font-mono); font-size: 9.5px; cursor: pointer; padding: 5px 7px;
+    border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--muted-foreground);
+  }
+  .theme-switch button[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .marquee-track { animation: none !important; width: auto; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#inicio"><span class="prompt" aria-hidden="true">&gt;_</span> didier.dev</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú de navegación">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</header>
+<nav id="menu-movil" class="mono muted" hidden aria-label="Principal">
+  <ul><li><a href="#inicio">Inicio</a></li><li><a href="#sobre-mi">Sobre mí</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#stack">Stack</a></li><li><a href="#contacto">Contacto</a></li></ul>
+</nav>
+
+<main id="contenido">
+  <!-- Hero -->
+  <section class="hero pad" id="inicio" aria-labelledby="hero-title">
+    <span class="chip"><span class="dot" aria-hidden="true"></span> Disponible para contratar</span>
+    <span class="mono muted" style="display:block; margin-top:12px;">// full stack · lima, perú</span>
+    <h1 id="hero-title">Hola, soy<br /><span class="accent">Didier Huerta</span></h1>
+    <p class="role">Full Stack · del modelo de datos a la interfaz</p>
+    <p class="lead">
+      Trabajo con TypeScript, React, Next.js, NestJS, Java y Spring Boot sobre PostgreSQL.
+      Construyo de extremo a extremo, con pruebas automatizadas, CI y despliegue en producción.
+    </p>
+    <div class="ctas">
+      <a class="btn btn-primary btn-block" href="#proyectos">Ver proyectos <span aria-hidden="true">↘</span></a>
+      <a class="btn btn-outline btn-block" href="#contacto">Contáctame</a>
+      <div class="social">
+        <a class="icon-btn" href="#contacto" aria-label="Perfil de GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a class="icon-btn" href="#contacto" aria-label="Perfil de LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05A4.2 4.2 0 0116.6 8.7c3.1 0 4.4 1.9 4.4 5.1V21h-4v-6.1c0-1.5-.5-2.5-1.8-2.5-1 0-1.6.7-1.9 1.4-.1.2-.1.6-.1.9V21H9z"/></svg>
+        </a>
+        <a class="icon-btn" href="#contacto" aria-label="Enviar correo">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="v accent">20</span><span class="l">páginas en producción</span></div>
+      <div class="stat"><span class="v">4</span><span class="l">proyectos documentados</span></div>
+      <div class="stat"><span class="v">68</span><span class="l">pruebas automatizadas</span></div>
+    </div>
+
+    <div class="code" aria-label="Perfil en formato de código">
+      <div class="code-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="tab">perfil.ts</span>
+      </div>
+      <pre><code><span class="k">const</span> didier = {
+  rol: <span class="s">'Full Stack'</span>,
+  base: <span class="s">'Lima, Perú'</span>,
+  stack: [<span class="s">'TypeScript'</span>, <span class="s">'React'</span>],
+  backend: <span class="s">'NestJS · Spring Boot'</span>,
+  datos: <span class="s">'PostgreSQL'</span>,
+  estado: <span class="s">'disponible'</span>,
+}</code></pre>
+      <div class="code-foot"><span class="tick" aria-hidden="true">✓</span> 68 pruebas en CI · despliegue en producción</div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Tecnologías que uso">
+    <div class="marquee-track">
+      <span class="chip"><span class="dot"></span>TypeScript</span>
+      <span class="chip"><span class="dot"></span>React</span>
+      <span class="chip"><span class="dot"></span>Next.js</span>
+      <span class="chip"><span class="dot"></span>Tailwind</span>
+      <span class="chip"><span class="dot"></span>NestJS</span>
+      <span class="chip"><span class="dot"></span>Spring Boot</span>
+      <span class="chip"><span class="dot"></span>PostgreSQL</span>
+      <span class="chip"><span class="dot"></span>Docker</span>
+      <span aria-hidden="true" style="display:contents">
+        <span class="chip"><span class="dot"></span>TypeScript</span>
+        <span class="chip"><span class="dot"></span>React</span>
+        <span class="chip"><span class="dot"></span>Next.js</span>
+        <span class="chip"><span class="dot"></span>Tailwind</span>
+        <span class="chip"><span class="dot"></span>NestJS</span>
+        <span class="chip"><span class="dot"></span>Spring Boot</span>
+        <span class="chip"><span class="dot"></span>PostgreSQL</span>
+        <span class="chip"><span class="dot"></span>Docker</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Sobre mí -->
+  <section class="pad" id="sobre-mi" aria-labelledby="about-title">
+    <div class="sect-head">
+      <span class="mono">// sobre mí</span>
+      <h2 id="about-title">Un poco sobre mí</h2>
+      <p>De dónde vengo, con qué trabajo y qué estoy buscando ahora.</p>
+    </div>
+    <div class="portrait">
+      <div class="frame">
+        <svg viewBox="0 0 320 400" width="100%" height="100%" role="img" aria-label="Retrato provisional de Didier Huerta">
+          <defs>
+            <linearGradient id="bgm" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--muted)" /><stop offset="100%" stop-color="var(--card)" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="400" fill="url(#bgm)" />
+          <circle cx="160" cy="150" r="66" fill="none" stroke="var(--primary)" stroke-width="2" opacity="0.55" />
+          <circle cx="160" cy="132" r="38" fill="var(--border)" />
+          <path d="M92 300c0-38 30-68 68-68s68 30 68 68v20H92z" fill="var(--border)" />
+          <rect x="132" y="120" width="26" height="22" rx="6" fill="none" stroke="var(--muted-foreground)" stroke-width="2" />
+          <rect x="162" y="120" width="26" height="22" rx="6" fill="none" stroke="var(--muted-foreground)" stroke-width="2" />
+          <text x="160" y="372" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="var(--muted-foreground)">perfil.svg</text>
+        </svg>
+        <span class="slot-note">slot: foto real</span>
+      </div>
+      <div class="who">
+        <strong>Didier Huerta Rojas</strong>
+        <span>Full Stack Developer · Lima, Perú</span>
+      </div>
+      <div class="chips">
+        <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Next.js</span>
+        <span class="chip">NestJS</span><span class="chip">Java</span><span class="chip">PostgreSQL</span>
+      </div>
+    </div>
+
+    <div class="about-body">
+      <p>
+        Soy desarrollador full stack con formación en Desarrollo de Sistemas de Información.
+        Mi experiencia en producción está en frontend con React y Next.js: responsive, SEO y
+        accesibilidad sobre un sitio corporativo real.
+      </p>
+      <p>
+        Del lado del servidor construyo APIs con NestJS y Prisma, y servicios con Java y Spring Boot
+        sobre PostgreSQL. Me interesa el tramo completo: modelo de datos, validación, pruebas y despliegue.
+      </p>
+      <div class="facts">
+        <div class="fact"><div class="k">Ubicación</div><div class="v">Lima, Perú · UTC-5</div></div>
+        <div class="fact"><div class="k">Enfoque</div><div class="v">Full Stack · TypeScript + Java</div></div>
+        <div class="fact"><div class="k">Calidad</div><div class="v">68 pruebas · CI en cada PR</div></div>
+        <div class="fact"><div class="k">Estado</div><div class="v">Disponibilidad inmediata</div></div>
+      </div>
+      <div class="track">
+        <h3>// trayectoria</h3>
+        <ol>
+          <li><span class="idx" aria-hidden="true">01</span><div><strong>Full Stack — NHL Decoración Comercial</strong><span>dic 2025 – abr 2026 · 20 de 22 páginas en producción.</span></div></li>
+          <li><span class="idx" aria-hidden="true">02</span><div><strong>Egresado IDAT</strong><span>ene 2024 – abr 2026 · Desarrollo de Sistemas de Información.</span></div></li>
+          <li><span class="idx" aria-hidden="true">03</span><div><strong>Inglés avanzado — ICPB</strong><span>Documentación técnica y comunicación profesional.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- Proyectos -->
+  <section class="pad" id="proyectos" aria-labelledby="projects-title">
+    <div class="sect-head">
+      <span class="mono">// proyectos</span>
+      <h2 id="projects-title">Cosas que he construido</h2>
+      <p>Cuatro proyectos documentados: problema, solución y resultado.</p>
+    </div>
+
+    <article class="featured">
+      <div class="shot">
+        <svg viewBox="0 0 480 320" width="100%" role="img" aria-label="Maqueta del catálogo público de EternaFlor">
+          <rect width="480" height="320" rx="8" fill="var(--background)" stroke="var(--border)" />
+          <rect width="480" height="30" rx="8" fill="var(--muted)" />
+          <circle cx="16" cy="15" r="3.5" fill="var(--border)" /><circle cx="28" cy="15" r="3.5" fill="var(--border)" />
+          <rect x="48" y="44" width="110" height="11" rx="5" fill="var(--foreground)" opacity="0.5" />
+          <rect x="48" y="64" width="70" height="16" rx="8" fill="var(--primary)" opacity="0.85" />
+          <g fill="var(--muted)" stroke="var(--border)">
+            <rect x="16" y="96" width="140" height="96" rx="8" /><rect x="170" y="96" width="140" height="96" rx="8" /><rect x="324" y="96" width="140" height="96" rx="8" />
+            <rect x="16" y="206" width="140" height="96" rx="8" /><rect x="170" y="206" width="140" height="96" rx="8" /><rect x="324" y="206" width="140" height="96" rx="8" />
+          </g>
+          <g fill="var(--primary)" opacity="0.5">
+            <circle cx="86" cy="144" r="18" /><circle cx="240" cy="144" r="18" /><circle cx="394" cy="144" r="18" />
+            <circle cx="86" cy="254" r="18" /><circle cx="240" cy="254" r="18" /><circle cx="394" cy="254" r="18" />
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="mono muted">// proyecto principal</span>
+        <h3 style="margin-top:6px;">EternaFlor</h3>
+        <p>Inventario, costeo por receta, pedidos, reportes y catálogo público. NestJS + Prisma sobre PostgreSQL y Next.js 16; en producción con 34 pruebas y Lighthouse 100.</p>
+        <div class="tags"><span class="chip">NestJS</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Next.js</span></div>
+        <a class="link-mono" href="#proyectos">Ver caso completo ↗</a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="shot">
+        <svg viewBox="0 0 320 160" width="100%" role="img" aria-label="Maqueta de la documentación OpenAPI de Order Management Platform">
+          <rect width="320" height="160" fill="var(--muted)" />
+          <g fill="var(--background)" stroke="var(--border)">
+            <rect x="12" y="12" width="296" height="30" rx="5" /><rect x="12" y="50" width="296" height="30" rx="5" />
+            <rect x="12" y="88" width="296" height="30" rx="5" /><rect x="12" y="126" width="296" height="22" rx="5" />
+          </g>
+          <g fill="var(--primary)" opacity="0.55"><rect x="22" y="24" width="34" height="7" rx="3" /><rect x="22" y="62" width="34" height="7" rx="3" /><rect x="22" y="100" width="34" height="7" rx="3" /></g>
+          <g fill="var(--muted-foreground)" opacity="0.5"><rect x="66" y="24" width="120" height="7" rx="3" /><rect x="66" y="62" width="96" height="7" rx="3" /><rect x="66" y="100" width="140" height="7" rx="3" /></g>
+        </svg>
+      </div>
+      <div class="body">
+        <h3>Order Management Platform</h3>
+        <p>Microservicios de pedidos e inventario con Spring Cloud Gateway, OAuth 2.0 / OIDC sobre Keycloak y trazabilidad X-Trace-Id.</p>
+        <div class="tags"><span class="chip">Java 17</span><span class="chip">Spring Boot</span><span class="chip">Keycloak</span></div>
+        <a class="link-mono" href="#proyectos">Ver caso completo ↗</a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="body" style="padding:16px;">
+        <h3>TaskFlow</h3>
+        <p>Tablero Kanban por proyecto con drag &amp; drop, Better Auth y Drizzle sobre PostgreSQL; 12 pruebas en cada PR.</p>
+        <div class="tags"><span class="chip">Next.js</span><span class="chip">Drizzle</span><span class="chip">Vitest</span></div>
+        <a class="link-mono" href="#proyectos">Ver caso completo ↗</a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="body" style="padding:16px;">
+        <h3>DevBlog</h3>
+        <p>SSG/ISR de 300 s, Markdown en servidor, SEO dinámico con JSON-LD y panel protegido con JWT.</p>
+        <div class="tags"><span class="chip">Next.js</span><span class="chip">Prisma</span><span class="chip">MDX</span></div>
+        <a class="link-mono" href="#proyectos">Ver caso completo ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- Stack -->
+  <section class="pad" id="stack" aria-labelledby="stack-title">
+    <div class="sect-head">
+      <span class="mono">// stack</span>
+      <h2 id="stack-title">Mi stack tecnológico</h2>
+      <p>Sin barras de porcentaje: lo que uso y dónde lo uso.</p>
+    </div>
+
+    <div class="radar-card">
+      <svg viewBox="0 0 260 260" width="100%" role="img" aria-label="Mapa del stack en cuatro áreas">
+        <g stroke="var(--border)" fill="none">
+          <circle cx="130" cy="130" r="34" /><circle cx="130" cy="130" r="58" /><circle cx="130" cy="130" r="82" /><circle cx="130" cy="130" r="104" />
+          <path d="M130 26v208M26 130h208" />
+        </g>
+        <polygon points="130,40 214,130 130,196 62,130" fill="var(--primary)" fill-opacity="0.16" stroke="var(--primary)" stroke-width="2" />
+        <g fill="var(--primary)"><circle cx="130" cy="40" r="4" /><circle cx="214" cy="130" r="4" /><circle cx="130" cy="196" r="4" /><circle cx="62" cy="130" r="4" /></g>
+        <g font-family="ui-monospace, monospace" font-size="10" fill="var(--muted-foreground)" text-anchor="middle">
+          <text x="130" y="18">Frontend</text><text x="130" y="252">Backend</text><text x="242" y="133">Datos</text><text x="20" y="133">Tools</text>
+        </g>
+        <text x="130" y="135" font-family="ui-monospace, monospace" font-size="11" fill="var(--foreground)" text-anchor="middle">stack.ts</text>
+      </svg>
+      <p class="cap">4 áreas · 16 tecnologías</p>
+    </div>
+
+    <div class="stack-col">
+      <h3><span class="dot" aria-hidden="true"></span> Frontend</h3>
+      <ul>
+        <li><span>React 19</span><span class="lvl">diario</span></li>
+        <li><span>Next.js 16</span><span class="lvl">diario</span></li>
+        <li><span>TypeScript</span><span class="lvl">diario</span></li>
+        <li><span>Tailwind CSS v4</span><span class="lvl">diario</span></li>
+      </ul>
+    </div>
+    <div class="stack-col">
+      <h3><span class="dot" aria-hidden="true"></span> Backend &amp; datos</h3>
+      <ul>
+        <li><span>NestJS</span><span class="lvl">producción</span></li>
+        <li><span>Java 17 · Spring Boot</span><span class="lvl">proyectos</span></li>
+        <li><span>PostgreSQL</span><span class="lvl">diario</span></li>
+        <li><span>Prisma · Drizzle</span><span class="lvl">proyectos</span></li>
+      </ul>
+    </div>
+    <div class="stack-col">
+      <h3><span class="dot" aria-hidden="true"></span> Herramientas</h3>
+      <ul>
+        <li><span>Git · GitHub</span><span class="lvl">diario</span></li>
+        <li><span>GitHub Actions</span><span class="lvl">producción</span></li>
+        <li><span>Docker</span><span class="lvl">proyectos</span></li>
+        <li><span>Vitest · Jest · JUnit</span><span class="lvl">diario</span></li>
+      </ul>
+    </div>
+
+    <div class="criteria">
+      <div><span class="dot" aria-hidden="true"></span> Accesible por defecto</div>
+      <div><span class="dot" aria-hidden="true"></span> Rápido donde se nota</div>
+      <div><span class="dot" aria-hidden="true"></span> Lógica en el servidor</div>
+      <div><span class="dot" aria-hidden="true"></span> Fácil de retomar</div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="pad" id="contacto" aria-labelledby="contact-title">
+    <div class="sect-head">
+      <span class="mono">// contacto</span>
+      <h2 id="contact-title">Hablemos de tu proyecto</h2>
+      <p>Un proyecto, una práctica o una vacante: respondo en menos de 24 horas.</p>
+    </div>
+
+    <div class="contact-info">
+      <span class="lbl">Información</span>
+      <p class="avail"><span class="dot" aria-hidden="true"></span> Disponibilidad inmediata</p>
+      <p class="txt">Full Stack, frontend o backend. Presencial, híbrido o remoto desde Lima, Perú.</p>
+      <div class="divider"></div>
+      <dl>
+        <div><dt>Email</dt><dd>didier.huerta.dev@gmail.com</dd></div>
+        <div><dt>Ubicación</dt><dd>Lima, Perú · UTC-5</dd></div>
+        <div><dt>Respuesta</dt><dd>Menos de 24 horas</dd></div>
+      </dl>
+    </div>
+
+    <form class="form-card" aria-label="Formulario de contacto">
+      <div class="field">
+        <label for="nombre-m">Nombre</label>
+        <input id="nombre-m" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" />
+      </div>
+      <div class="field">
+        <label for="email-m">Email</label>
+        <input id="email-m" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" aria-describedby="email-hint-m" />
+        <span class="hint" id="email-hint-m">Respondo a esta dirección.</span>
+      </div>
+      <div class="field">
+        <label for="mensaje-m">Mensaje</label>
+        <textarea id="mensaje-m" name="mensaje" placeholder="Cuéntame qué necesitas, el plazo y el alcance."></textarea>
+      </div>
+      <label class="consent" for="consentimiento-m">
+        <input id="consentimiento-m" name="consentimiento" type="checkbox" />
+        <span>Acepto el tratamiento de mis datos para responder a este mensaje.</span>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Enviar mensaje <span aria-hidden="true">↗</span></button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#inicio"><span class="prompt" aria-hidden="true">&gt;_</span> didier.dev</a>
+  <p>Next.js y Tailwind. © 2026 Didier Huerta.</p>
+  <div class="social">
+    <a class="icon-btn" href="#contacto" aria-label="GitHub /DDR144">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+    <a class="icon-btn" href="#contacto" aria-label="LinkedIn /in/didier-huerta">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05A4.2 4.2 0 0116.6 8.7c3.1 0 4.4 1.9 4.4 5.1V21h-4v-6.1c0-1.5-.5-2.5-1.8-2.5-1 0-1.6.7-1.9 1.4-.1.2-.1.6-.1.9V21H9z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<div class="theme-switch" role="group" aria-label="Probar tema">
+  <button type="button" data-set-theme="system" aria-pressed="false">auto</button>
+  <button type="button" data-set-theme="light" aria-pressed="false">claro</button>
+  <button type="button" data-set-theme="dark" aria-pressed="false">oscuro</button>
+  <button type="button" data-set-theme="tokyo-night" aria-pressed="true">tokyo</button>
+</div>
+
+<script>
+  document.querySelectorAll('[data-set-theme]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var value = button.getAttribute('data-set-theme');
+      if (value === 'system') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', value);
+      }
+      document.querySelectorAll('[data-set-theme]').forEach(function (other) {
+        other.setAttribute('aria-pressed', String(other === button));
+      });
+    });
+  });
+</script>
+</body>
+</html>
