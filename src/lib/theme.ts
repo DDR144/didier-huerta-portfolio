@@ -32,9 +32,9 @@ function apply(theme: Theme) {
 export function getTheme(): Theme {
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return isTheme(stored) ? stored : 'system';
+    return isTheme(stored) ? stored : 'tokyo-night';
   } catch {
-    return 'system';
+    return 'tokyo-night';
   }
 }
 
@@ -56,5 +56,5 @@ export function subscribeTheme(listener: () => void) {
 }
 
 export function getServerTheme(): Theme {
-  return 'system';
+  return 'tokyo-night';
 }
