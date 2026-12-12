@@ -42,3 +42,5 @@ El rediseño terminó en la rama `feat/rediseno-terminal`, repartido en unidades
 specs (`f28a167`), temas (`fff2a26`), home con contacto y retiro de `/contact` (`42a1d8b`), página de
 método (`8a52461`) y casos con evidencia (`773caa4`). T1, T2, T3 y T5 quedan en `42a1d8b`; T4 se
 verificó antes de commitear (`tsc`, `eslint`, `next build`, contraste en los tres temas).
+
+- L7 (defecto propio, corregido a petición): el panel de éxito decía «Respondo a didier.huerta.dev@gmail.com en menos de 24 horas», que se lee como si el autor respondiera a su propia dirección. Ahora dice «Te respondo en menos de 24 horas»; el correo ya está en la tarjeta de información con su enlace `mailto`, así que no se pierde información y se retira el import de `profile` en `ContactForm`.

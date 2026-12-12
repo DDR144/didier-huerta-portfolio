@@ -7,7 +7,6 @@ import { AlertCircle, Loader2, Mail, Send, User, type LucideIcon } from 'lucide-
 
 import { contactFormSchema, ContactFormValues } from '@/lib/schemas';
 import { sendContactEmail } from '@/app/contact/actions';
-import { profile } from '@/data/profile';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -87,7 +86,7 @@ export function ContactForm() {
             <div>
               <p className="text-[13.5px] font-semibold text-foreground">Mensaje enviado</p>
               <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
-                Gracias. Respondo a {profile.email} en menos de 24 horas.
+                Gracias. Te respondo en menos de 24 horas.
               </p>
             </div>
           </div>
