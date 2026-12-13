@@ -44,3 +44,5 @@ método (`8a52461`) y casos con evidencia (`773caa4`). T1, T2, T3 y T5 quedan en
 verificó antes de commitear (`tsc`, `eslint`, `next build`, contraste en los tres temas).
 
 - L7 (defecto propio, corregido a petición): el panel de éxito decía «Respondo a didier.huerta.dev@gmail.com en menos de 24 horas», que se lee como si el autor respondiera a su propia dirección. Ahora dice «Te respondo en menos de 24 horas»; el correo ya está en la tarjeta de información con su enlace `mailto`, así que no se pierde información y se retira el import de `profile` en `ContactForm`.
+
+- L8 (endurecimiento para despliegue, a petición): cuerpo del correo con codificación de salida y alternativa en texto plano; remitente y variables en `contact.config.json`, leído por la app y por `scripts/check-contact-config.mjs` para no duplicar la lista; guardia en ejecución (error explícito en log, mensaje honesto al visitante) y aviso durante el despliegue sin bloquearlo; `engines` fijado en Node ≥20.9; tarjeta de compartir en `public/og.png`, generada desde `public/og.svg` (las etiquetas OG esperan la URL definitiva).
