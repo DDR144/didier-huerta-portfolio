@@ -1,0 +1,4 @@
+{
+  "sender": "Portafolio <onboarding@resend.dev>",
+  "requiredEnv": ["RESEND_API_KEY", "CONTACT_EMAIL"]
+}
